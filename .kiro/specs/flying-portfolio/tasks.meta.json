@@ -1,0 +1,1255 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Scaffold SvelteKit 3 + Svelte 5 + TypeScript strict with Vite+": [
+      {
+        "executionId": "72ca60a5-e6af-41fc-b14f-e9ec7a045113",
+        "chatSessionId": "sess_383256d6-36d9-4b58-8c05-c88c2590d8cf",
+        "timestamp": 1792880296414
+      },
+      {
+        "executionId": "72ca60a5-e6af-41fc-b14f-e9ec7a045113",
+        "chatSessionId": "sess_383256d6-36d9-4b58-8c05-c88c2590d8cf",
+        "timestamp": 1792880645955
+      },
+      {
+        "executionId": "1e92e201-2e34-424a-b26f-0ec2ab3847a7",
+        "chatSessionId": "sess_da90238e-1ca1-4c51-9100-4d329c387b4c",
+        "timestamp": 1792881536476
+      },
+      {
+        "executionId": "dba6321f-1039-4fb6-ac01-486b5ceeea4a",
+        "chatSessionId": "sess_da90238e-1ca1-4c51-9100-4d329c387b4c",
+        "timestamp": 1792882150996
+      },
+      {
+        "executionId": "dba6321f-1039-4fb6-ac01-486b5ceeea4a",
+        "chatSessionId": "sess_da90238e-1ca1-4c51-9100-4d329c387b4c",
+        "timestamp": 1792882434766
+      }
+    ],
+    "1.2 Configure `@sveltejs/adapter-cloudflare` and `wrangler.jsonc`": [
+      {
+        "executionId": "9c5a25e4-5e0c-43ed-85a4-fd9cbeabcea5",
+        "chatSessionId": "sess_9db3ede1-aec4-44c9-8625-ff1ca020c10c",
+        "timestamp": 1792882511159
+      },
+      {
+        "executionId": "9c5a25e4-5e0c-43ed-85a4-fd9cbeabcea5",
+        "chatSessionId": "sess_9db3ede1-aec4-44c9-8625-ff1ca020c10c",
+        "timestamp": 1792882622175
+      }
+    ],
+    "1.4 Checkpoint: scaffold deploys": [
+      {
+        "executionId": "2b53aa71-bf94-4197-a4cc-2443151d1dd3",
+        "chatSessionId": "sess_e1bfba9b-2aaa-498b-93de-cf37b1ee0ccb",
+        "timestamp": 1792882706381
+      }
+    ],
+    "2.1 Create `src/lib/world/constants.ts`": [
+      {
+        "executionId": "80ecd39f-17f3-433a-9de2-f42026c5696b",
+        "chatSessionId": "sess_d7b9c5b2-177c-4203-822a-30697514f740",
+        "timestamp": 1793047045091
+      },
+      {
+        "executionId": "80ecd39f-17f3-433a-9de2-f42026c5696b",
+        "chatSessionId": "sess_d7b9c5b2-177c-4203-822a-30697514f740",
+        "timestamp": 1793047561673
+      }
+    ],
+    "2.4 Resolve the `plane.png` format wording": [
+      {
+        "executionId": "80ecd39f-17f3-433a-9de2-f42026c5696b",
+        "chatSessionId": "sess_d7b9c5b2-177c-4203-822a-30697514f740",
+        "timestamp": 1793047045129
+      },
+      {
+        "executionId": "80ecd39f-17f3-433a-9de2-f42026c5696b",
+        "chatSessionId": "sess_d7b9c5b2-177c-4203-822a-30697514f740",
+        "timestamp": 1793047561641
+      }
+    ],
+    "2.2 Create `src/lib/world/world.ts`": [
+      {
+        "executionId": "80ecd39f-17f3-433a-9de2-f42026c5696b",
+        "chatSessionId": "sess_d7b9c5b2-177c-4203-822a-30697514f740",
+        "timestamp": 1793047976383
+      },
+      {
+        "executionId": "80ecd39f-17f3-433a-9de2-f42026c5696b",
+        "chatSessionId": "sess_d7b9c5b2-177c-4203-822a-30697514f740",
+        "timestamp": 1793048038571
+      }
+    ],
+    "2.3 Write `src/lib/world/world.test.ts`": [
+      {
+        "executionId": "80ecd39f-17f3-433a-9de2-f42026c5696b",
+        "chatSessionId": "sess_d7b9c5b2-177c-4203-822a-30697514f740",
+        "timestamp": 1793048039261
+      }
+    ],
+    "2.1 Rework `src/lib/world/constants.ts` and create `src/lib/theme.ts`": [
+      {
+        "executionId": "8fb93789-e374-4016-a337-c6a055323266",
+        "chatSessionId": "sess_dda8ae4f-0379-474f-9df4-d7b5dbeb7b98",
+        "timestamp": 1794091720047
+      },
+      {
+        "executionId": "8fb93789-e374-4016-a337-c6a055323266",
+        "chatSessionId": "sess_dda8ae4f-0379-474f-9df4-d7b5dbeb7b98",
+        "timestamp": 1794091877927
+      }
+    ],
+    "2.2 Rework `src/lib/world/world.ts`": [
+      {
+        "executionId": "8fb93789-e374-4016-a337-c6a055323266",
+        "chatSessionId": "sess_dda8ae4f-0379-474f-9df4-d7b5dbeb7b98",
+        "timestamp": 1794091877978
+      },
+      {
+        "executionId": "8fb93789-e374-4016-a337-c6a055323266",
+        "chatSessionId": "sess_dda8ae4f-0379-474f-9df4-d7b5dbeb7b98",
+        "timestamp": 1794091989382
+      }
+    ],
+    "2.3 Update `src/lib/world/world.test.ts`": [
+      {
+        "executionId": "8fb93789-e374-4016-a337-c6a055323266",
+        "chatSessionId": "sess_dda8ae4f-0379-474f-9df4-d7b5dbeb7b98",
+        "timestamp": 1794092023017
+      },
+      {
+        "executionId": "8fb93789-e374-4016-a337-c6a055323266",
+        "chatSessionId": "sess_dda8ae4f-0379-474f-9df4-d7b5dbeb7b98",
+        "timestamp": 1794092165259
+      }
+    ],
+    "2.5 Checkpoint: world data confirmed": [
+      {
+        "executionId": "8fb93789-e374-4016-a337-c6a055323266",
+        "chatSessionId": "sess_dda8ae4f-0379-474f-9df4-d7b5dbeb7b98",
+        "timestamp": 1794092166014
+      },
+      {
+        "executionId": "8fb93789-e374-4016-a337-c6a055323266",
+        "chatSessionId": "sess_dda8ae4f-0379-474f-9df4-d7b5dbeb7b98",
+        "timestamp": 1794092242071
+      }
+    ],
+    "2. Asset preparation": [
+      {
+        "executionId": "8fb93789-e374-4016-a337-c6a055323266",
+        "chatSessionId": "sess_dda8ae4f-0379-474f-9df4-d7b5dbeb7b98",
+        "timestamp": 1794092242130
+      }
+    ],
+    "3.1 Implement `src/lib/world/math.ts`": [
+      {
+        "executionId": "b7652fe8-a4ae-488f-9cad-4312a7f46508",
+        "chatSessionId": "sess_5a90ed8a-0baa-41cb-a8e9-56c2992a34b2",
+        "timestamp": 1794092402059
+      },
+      {
+        "executionId": "b7652fe8-a4ae-488f-9cad-4312a7f46508",
+        "chatSessionId": "sess_5a90ed8a-0baa-41cb-a8e9-56c2992a34b2",
+        "timestamp": 1794092661604
+      }
+    ],
+    "3.2 Write unit tests in `src/lib/world/math.test.ts`": [
+      {
+        "executionId": "b7652fe8-a4ae-488f-9cad-4312a7f46508",
+        "chatSessionId": "sess_5a90ed8a-0baa-41cb-a8e9-56c2992a34b2",
+        "timestamp": 1794092662187
+      },
+      {
+        "executionId": "b7652fe8-a4ae-488f-9cad-4312a7f46508",
+        "chatSessionId": "sess_5a90ed8a-0baa-41cb-a8e9-56c2992a34b2",
+        "timestamp": 1794092778328
+      }
+    ],
+    "3.9 Checkpoint: wrap math verified": [
+      {
+        "executionId": "b7652fe8-a4ae-488f-9cad-4312a7f46508",
+        "chatSessionId": "sess_5a90ed8a-0baa-41cb-a8e9-56c2992a34b2",
+        "timestamp": 1794092779066
+      },
+      {
+        "executionId": "b7652fe8-a4ae-488f-9cad-4312a7f46508",
+        "chatSessionId": "sess_5a90ed8a-0baa-41cb-a8e9-56c2992a34b2",
+        "timestamp": 1794092836473
+      }
+    ],
+    "3. Wrap math and tests": [
+      {
+        "executionId": "b7652fe8-a4ae-488f-9cad-4312a7f46508",
+        "chatSessionId": "sess_5a90ed8a-0baa-41cb-a8e9-56c2992a34b2",
+        "timestamp": 1794092836545
+      }
+    ],
+    "4.1 Implement `src/lib/world/flight.ts`": [
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794092969692
+      },
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794092995114
+      },
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794093143362
+      }
+    ],
+    "4.2 Write unit tests in `src/lib/world/flight.test.ts`": [
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794092970537
+      },
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794093147301
+      },
+      {
+        "executionId": "3cd6a5f6-2cc8-471f-a303-4ed9243f8435",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794093373257
+      }
+    ],
+    "4.9 Implement keyboard mapping in `src/lib/world/input.ts` with `input.test.ts`": [
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794092971736
+      },
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794093001766
+      },
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794093143299
+      }
+    ],
+    "4.11 Create `GameState` in `src/lib/game.svelte.ts`": [
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794092972525
+      },
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794093002172
+      },
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794093143414
+      }
+    ],
+    "4.12 Add `ellipses(i)` to `src/lib/world/landing.ts`": [
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794092973723
+      },
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794093002927
+      },
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794093143871
+      }
+    ],
+    "4.13 Implement the core of `src/lib/render/scene.ts`": [
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794092974933
+      },
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794093147980
+      },
+      {
+        "executionId": "3cd6a5f6-2cc8-471f-a303-4ed9243f8435",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794093460926
+      },
+      {
+        "executionId": "3cd6a5f6-2cc8-471f-a303-4ed9243f8435",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794093832536
+      }
+    ],
+    "4.14 Create `src/lib/ui/Game.svelte` and mount it in `+layout.svelte`": [
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794092975727
+      },
+      {
+        "executionId": "3cd6a5f6-2cc8-471f-a303-4ed9243f8435",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794093832605
+      },
+      {
+        "executionId": "3cd6a5f6-2cc8-471f-a303-4ed9243f8435",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794094105389
+      }
+    ],
+    "4.15 Add placeholder islands and the `?debug` overlay": [
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794092976923
+      },
+      {
+        "executionId": "3cd6a5f6-2cc8-471f-a303-4ed9243f8435",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794094211440
+      },
+      {
+        "executionId": "3cd6a5f6-2cc8-471f-a303-4ed9243f8435",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794094458951
+      }
+    ],
+    "4.16 Add the dev-only Tweakpane panel in `src/lib/render/tuning.ts`": [
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794092978143
+      },
+      {
+        "executionId": "3cd6a5f6-2cc8-471f-a303-4ed9243f8435",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794093833564
+      },
+      {
+        "executionId": "3cd6a5f6-2cc8-471f-a303-4ed9243f8435",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794094210652
+      }
+    ],
+    "4.17 Checkpoint: plane flies over a wrapping ocean": [
+      {
+        "executionId": "2203ceb2-99d6-422c-99c7-7ffb3095166b",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794092978690
+      },
+      {
+        "executionId": "3cd6a5f6-2cc8-471f-a303-4ed9243f8435",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794094459006
+      },
+      {
+        "executionId": "3cd6a5f6-2cc8-471f-a303-4ed9243f8435",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794097975407
+      }
+    ],
+    "4. Ocean, plane, camera, flight model, debug overlay, tuning": [
+      {
+        "executionId": "3cd6a5f6-2cc8-471f-a303-4ed9243f8435",
+        "chatSessionId": "sess_8262695f-ef7d-4e22-98b6-c6260e23b18f",
+        "timestamp": 1794097975456
+      }
+    ],
+    "5.1 Implement the rest of `src/lib/world/landing.ts`": [
+      {
+        "executionId": "481d622a-50a8-479a-9e14-b772ea271389",
+        "chatSessionId": "sess_b73271d8-b927-4cc6-906b-9effb7dde494",
+        "timestamp": 1794180220057
+      }
+    ],
+    "5.2 Write unit tests in `src/lib/world/landing.test.ts`": [
+      {
+        "executionId": "cf61fcd9-7f39-4f21-9853-b46289a3c2b2",
+        "chatSessionId": "sess_b73271d8-b927-4cc6-906b-9effb7dde494",
+        "timestamp": 1794180712925
+      },
+      {
+        "executionId": "52995570-7be6-4306-b388-f9fad317786b",
+        "chatSessionId": "sess_62e3f66b-9585-420e-a020-5e5771e53681",
+        "timestamp": 1794255021628
+      }
+    ],
+    "5.10 Draw static island sprites in `src/lib/render/islands.ts`": [
+      {
+        "executionId": "cf61fcd9-7f39-4f21-9853-b46289a3c2b2",
+        "chatSessionId": "sess_b73271d8-b927-4cc6-906b-9effb7dde494",
+        "timestamp": 1794180713004
+      },
+      {
+        "executionId": "cf61fcd9-7f39-4f21-9853-b46289a3c2b2",
+        "chatSessionId": "sess_b73271d8-b927-4cc6-906b-9effb7dde494",
+        "timestamp": 1794180906385
+      }
+    ],
+    "5.12 Add `setPhase`, the live region, and `src/lib/ui/Hud.svelte`": [
+      {
+        "executionId": "cf61fcd9-7f39-4f21-9853-b46289a3c2b2",
+        "chatSessionId": "sess_b73271d8-b927-4cc6-906b-9effb7dde494",
+        "timestamp": 1794180911647
+      },
+      {
+        "executionId": "cf61fcd9-7f39-4f21-9853-b46289a3c2b2",
+        "chatSessionId": "sess_b73271d8-b927-4cc6-906b-9effb7dde494",
+        "timestamp": 1794181041612
+      }
+    ],
+    "5.11 Wire landing into `scene.ts`": [
+      {
+        "executionId": "cf61fcd9-7f39-4f21-9853-b46289a3c2b2",
+        "chatSessionId": "sess_b73271d8-b927-4cc6-906b-9effb7dde494",
+        "timestamp": 1794181042070
+      },
+      {
+        "executionId": "cf61fcd9-7f39-4f21-9853-b46289a3c2b2",
+        "chatSessionId": "sess_b73271d8-b927-4cc6-906b-9effb7dde494",
+        "timestamp": 1794181256349
+      }
+    ],
+    "5.13 Create `src/lib/ui/Panel.svelte` (behavior and position, no content)": [
+      {
+        "executionId": "cf61fcd9-7f39-4f21-9853-b46289a3c2b2",
+        "chatSessionId": "sess_b73271d8-b927-4cc6-906b-9effb7dde494",
+        "timestamp": 1794181042883
+      },
+      {
+        "executionId": "cf61fcd9-7f39-4f21-9853-b46289a3c2b2",
+        "chatSessionId": "sess_b73271d8-b927-4cc6-906b-9effb7dde494",
+        "timestamp": 1794181256460
+      }
+    ],
+    "6.1 Parameterize `utils/generate_island_variants.py`": [
+      {
+        "executionId": "52995570-7be6-4306-b388-f9fad317786b",
+        "chatSessionId": "sess_62e3f66b-9585-420e-a020-5e5771e53681",
+        "timestamp": 1794255021687
+      },
+      {
+        "executionId": "1af62b70-1cd7-491c-95dd-bbc3aa8af92b",
+        "chatSessionId": "sess_62e3f66b-9585-420e-a020-5e5771e53681",
+        "timestamp": 1794256275989
+      },
+      {
+        "executionId": "f7d5e10a-73db-4956-a987-a9b80c0b72ea",
+        "chatSessionId": "sess_62e3f66b-9585-420e-a020-5e5771e53681",
+        "timestamp": 1794256749295
+      },
+      {
+        "executionId": "f7d5e10a-73db-4956-a987-a9b80c0b72ea",
+        "chatSessionId": "sess_62e3f66b-9585-420e-a020-5e5771e53681",
+        "timestamp": 1794257175464
+      }
+    ],
+    "6.2 Repack the Experience sheet": [
+      {
+        "executionId": "f7d5e10a-73db-4956-a987-a9b80c0b72ea",
+        "chatSessionId": "sess_62e3f66b-9585-420e-a020-5e5771e53681",
+        "timestamp": 1794257175528
+      },
+      {
+        "executionId": "f7d5e10a-73db-4956-a987-a9b80c0b72ea",
+        "chatSessionId": "sess_62e3f66b-9585-420e-a020-5e5771e53681",
+        "timestamp": 1794257248781
+      }
+    ],
+    "6.3 Checkpoint: Experience sheet packed": [
+      {
+        "executionId": "f7d5e10a-73db-4956-a987-a9b80c0b72ea",
+        "chatSessionId": "sess_62e3f66b-9585-420e-a020-5e5771e53681",
+        "timestamp": 1794257249618
+      }
+    ],
+    "6. Asset repacking and spritesheet JSON": [
+      {
+        "executionId": "8299c382-534f-4538-be32-a33bc9a8bcd9",
+        "chatSessionId": "sess_62e3f66b-9585-420e-a020-5e5771e53681",
+        "timestamp": 1794257999922
+      }
+    ],
+    "7.1 Add a `--pad` mode to the generator and pad the four other islands": [
+      {
+        "executionId": "897f8ca7-5f7b-4837-b944-b2c138f02bac",
+        "chatSessionId": "sess_4131c0de-6b5a-4866-9e5a-a21e74a7321f",
+        "timestamp": 1794258953025
+      },
+      {
+        "executionId": "897f8ca7-5f7b-4837-b944-b2c138f02bac",
+        "chatSessionId": "sess_4131c0de-6b5a-4866-9e5a-a21e74a7321f",
+        "timestamp": 1794261158823
+      }
+    ],
+    "7.2 Load islands from their folders": [
+      {
+        "executionId": "897f8ca7-5f7b-4837-b944-b2c138f02bac",
+        "chatSessionId": "sess_4131c0de-6b5a-4866-9e5a-a21e74a7321f",
+        "timestamp": 1794261159461
+      },
+      {
+        "executionId": "897f8ca7-5f7b-4837-b944-b2c138f02bac",
+        "chatSessionId": "sess_4131c0de-6b5a-4866-9e5a-a21e74a7321f",
+        "timestamp": 1794261278548
+      }
+    ],
+    "7.3 Add the asset tests to `world.test.ts`": [
+      {
+        "executionId": "897f8ca7-5f7b-4837-b944-b2c138f02bac",
+        "chatSessionId": "sess_4131c0de-6b5a-4866-9e5a-a21e74a7321f",
+        "timestamp": 1794261279247
+      },
+      {
+        "executionId": "897f8ca7-5f7b-4837-b944-b2c138f02bac",
+        "chatSessionId": "sess_4131c0de-6b5a-4866-9e5a-a21e74a7321f",
+        "timestamp": 1794261761317
+      }
+    ],
+    "7.4 Finalize island centers in `world.ts`": [
+      {
+        "executionId": "897f8ca7-5f7b-4837-b944-b2c138f02bac",
+        "chatSessionId": "sess_4131c0de-6b5a-4866-9e5a-a21e74a7321f",
+        "timestamp": 1794261761938
+      },
+      {
+        "executionId": "897f8ca7-5f7b-4837-b944-b2c138f02bac",
+        "chatSessionId": "sess_4131c0de-6b5a-4866-9e5a-a21e74a7321f",
+        "timestamp": 1794261934860
+      }
+    ],
+    "7.5 Checkpoint: ringed islands in place": [
+      {
+        "executionId": "897f8ca7-5f7b-4837-b944-b2c138f02bac",
+        "chatSessionId": "sess_4131c0de-6b5a-4866-9e5a-a21e74a7321f",
+        "timestamp": 1794261934955
+      },
+      {
+        "executionId": "897f8ca7-5f7b-4837-b944-b2c138f02bac",
+        "chatSessionId": "sess_4131c0de-6b5a-4866-9e5a-a21e74a7321f",
+        "timestamp": 1794261991631
+      }
+    ],
+    "7. Static ringed island frames and final centers": [
+      {
+        "executionId": "897f8ca7-5f7b-4837-b944-b2c138f02bac",
+        "chatSessionId": "sess_4131c0de-6b5a-4866-9e5a-a21e74a7321f",
+        "timestamp": 1794261991684
+      }
+    ],
+    "8.1 Ease the camera offset while the panel is open": [
+      {
+        "executionId": "e6496c56-bb82-4e55-9f10-5b3ca0d6214c",
+        "chatSessionId": "sess_e54c3f09-b883-47d5-8228-a98821553c07",
+        "timestamp": 1794414395301
+      },
+      {
+        "executionId": "e6496c56-bb82-4e55-9f10-5b3ca0d6214c",
+        "chatSessionId": "sess_e54c3f09-b883-47d5-8228-a98821553c07",
+        "timestamp": 1794414473602
+      }
+    ],
+    "9.1 Write `src/app.css` and load the fonts": [
+      {
+        "executionId": "e308a45d-a5c2-4d88-bd97-e3bb6f5e32e1",
+        "chatSessionId": "sess_860078ce-aa60-40ca-8722-91bd2b5ff02a",
+        "timestamp": 1794414874553
+      },
+      {
+        "executionId": "e308a45d-a5c2-4d88-bd97-e3bb6f5e32e1",
+        "chatSessionId": "sess_860078ce-aa60-40ca-8722-91bd2b5ff02a",
+        "timestamp": 1794414998755
+      },
+      {
+        "executionId": "09a86705-3817-4873-937e-f84bdb2a153f",
+        "chatSessionId": "sess_860078ce-aa60-40ca-8722-91bd2b5ff02a",
+        "timestamp": 1794415211514
+      },
+      {
+        "executionId": "09a86705-3817-4873-937e-f84bdb2a153f",
+        "chatSessionId": "sess_860078ce-aa60-40ca-8722-91bd2b5ff02a",
+        "timestamp": 1794415319254
+      }
+    ],
+    "9.2 Write `src/lib/theme.test.ts`": [
+      {
+        "executionId": "09a86705-3817-4873-937e-f84bdb2a153f",
+        "chatSessionId": "sess_860078ce-aa60-40ca-8722-91bd2b5ff02a",
+        "timestamp": 1794415321998
+      },
+      {
+        "executionId": "09a86705-3817-4873-937e-f84bdb2a153f",
+        "chatSessionId": "sess_860078ce-aa60-40ca-8722-91bd2b5ff02a",
+        "timestamp": 1794415439345
+      }
+    ],
+    "9.3 Checkpoint: Harbor Days tokens": [
+      {
+        "executionId": "09a86705-3817-4873-937e-f84bdb2a153f",
+        "chatSessionId": "sess_860078ce-aa60-40ca-8722-91bd2b5ff02a",
+        "timestamp": 1794415443069
+      },
+      {
+        "executionId": "09a86705-3817-4873-937e-f84bdb2a153f",
+        "chatSessionId": "sess_860078ce-aa60-40ca-8722-91bd2b5ff02a",
+        "timestamp": 1794415482225
+      }
+    ],
+    "9. Visual tokens and pixel frame": [
+      {
+        "executionId": "09a86705-3817-4873-937e-f84bdb2a153f",
+        "chatSessionId": "sess_860078ce-aa60-40ca-8722-91bd2b5ff02a",
+        "timestamp": 1794415482288
+      }
+    ],
+    "10.1 Add `readouts` and `headingLabel` to `flight.ts` with unit tests": [
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794429256141
+      },
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794429479745
+      }
+    ],
+    "10.3 Create `src/lib/world/sky.ts` with the greeting and hour helpers, and `sky.test.ts`": [
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794429257305
+      },
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794429480894
+      }
+    ],
+    "10.5 Add `joystickToVector` to `input.ts` with unit tests": [
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794429257888
+      },
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794429481585
+      }
+    ],
+    "10.7 Input by device and throttled instruments": [
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794429484837
+      },
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794429603746
+      }
+    ],
+    "10.8 Lay out the HUD: Gauges, Compass, ApproachToast": [
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794429611392
+      },
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794429960454
+      }
+    ],
+    "10.10 Create `src/lib/ui/Joystick.svelte`": [
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794429611464
+      },
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794429960954
+      }
+    ],
+    "10.9 Create `src/lib/ui/WelcomeBanner.svelte`": [
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794429964458
+      },
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794430160807
+      }
+    ],
+    "10.11 Checkpoint: instruments and same flight on desktop and mobile": [
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794430164219
+      },
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794432151302
+      }
+    ],
+    "10. HUD layout and instruments": [
+      {
+        "executionId": "580991bb-bff6-46c3-b82b-9392bcaf0d92",
+        "chatSessionId": "sess_e4a9a9e9-4096-4245-9374-0a73eb49316b",
+        "timestamp": 1794432151415
+      }
+    ],
+    "11.1 Implement `src/lib/world/autopilot.ts`": [
+      {
+        "executionId": "2741ec45-b5bc-4777-a3dd-cd1ea5396e94",
+        "chatSessionId": "sess_656a5e58-5498-43f7-9854-cfe05f739ef3",
+        "timestamp": 1794500536586
+      },
+      {
+        "executionId": "2741ec45-b5bc-4777-a3dd-cd1ea5396e94",
+        "chatSessionId": "sess_656a5e58-5498-43f7-9854-cfe05f739ef3",
+        "timestamp": 1794500610345
+      }
+    ],
+    "11.2 Write unit tests in `src/lib/world/autopilot.test.ts`": [
+      {
+        "executionId": "2741ec45-b5bc-4777-a3dd-cd1ea5396e94",
+        "chatSessionId": "sess_656a5e58-5498-43f7-9854-cfe05f739ef3",
+        "timestamp": 1794500610457
+      },
+      {
+        "executionId": "2741ec45-b5bc-4777-a3dd-cd1ea5396e94",
+        "chatSessionId": "sess_656a5e58-5498-43f7-9854-cfe05f739ef3",
+        "timestamp": 1794500748567
+      }
+    ],
+    "11.5 Wire autopilot and minimap state into `scene.ts`": [
+      {
+        "executionId": "2741ec45-b5bc-4777-a3dd-cd1ea5396e94",
+        "chatSessionId": "sess_656a5e58-5498-43f7-9854-cfe05f739ef3",
+        "timestamp": 1794500749417
+      },
+      {
+        "executionId": "2741ec45-b5bc-4777-a3dd-cd1ea5396e94",
+        "chatSessionId": "sess_656a5e58-5498-43f7-9854-cfe05f739ef3",
+        "timestamp": 1794500885474
+      }
+    ],
+    "11.6 Create `src/lib/ui/Minimap.svelte`": [
+      {
+        "executionId": "2741ec45-b5bc-4777-a3dd-cd1ea5396e94",
+        "chatSessionId": "sess_656a5e58-5498-43f7-9854-cfe05f739ef3",
+        "timestamp": 1794500886132
+      },
+      {
+        "executionId": "2741ec45-b5bc-4777-a3dd-cd1ea5396e94",
+        "chatSessionId": "sess_656a5e58-5498-43f7-9854-cfe05f739ef3",
+        "timestamp": 1794501070872
+      }
+    ],
+    "11.7 Create `src/lib/ui/IslandButtons.svelte`": [
+      {
+        "executionId": "2741ec45-b5bc-4777-a3dd-cd1ea5396e94",
+        "chatSessionId": "sess_656a5e58-5498-43f7-9854-cfe05f739ef3",
+        "timestamp": 1794501071755
+      },
+      {
+        "executionId": "2741ec45-b5bc-4777-a3dd-cd1ea5396e94",
+        "chatSessionId": "sess_656a5e58-5498-43f7-9854-cfe05f739ef3",
+        "timestamp": 1794501175007
+      }
+    ],
+    "11.9 Checkpoint: fly anywhere from the minimap": [
+      {
+        "executionId": "2741ec45-b5bc-4777-a3dd-cd1ea5396e94",
+        "chatSessionId": "sess_656a5e58-5498-43f7-9854-cfe05f739ef3",
+        "timestamp": 1794501175791
+      },
+      {
+        "executionId": "c5319e63-a557-4fe9-9df5-a2efe53a5075",
+        "chatSessionId": "sess_656a5e58-5498-43f7-9854-cfe05f739ef3",
+        "timestamp": 1794503101303
+      }
+    ],
+    "11.10 Drop Island_Buttons and simplify the Minimap": [
+      {
+        "executionId": "c5319e63-a557-4fe9-9df5-a2efe53a5075",
+        "chatSessionId": "sess_656a5e58-5498-43f7-9854-cfe05f739ef3",
+        "timestamp": 1794503101396
+      },
+      {
+        "executionId": "c5319e63-a557-4fe9-9df5-a2efe53a5075",
+        "chatSessionId": "sess_656a5e58-5498-43f7-9854-cfe05f739ef3",
+        "timestamp": 1794503183153
+      }
+    ],
+    "12.1 Create content data in `src/lib/content/`": [
+      {
+        "executionId": "9e5a76a3-93e4-4f30-bcb1-c06f345d832b",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794516678645
+      },
+      {
+        "executionId": "1240cb35-8116-4d79-b926-e0feb767173d",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794517384245
+      }
+    ],
+    "12.2 Write `src/lib/content/content.test.ts`": [
+      {
+        "executionId": "1240cb35-8116-4d79-b926-e0feb767173d",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794517943961
+      },
+      {
+        "executionId": "1240cb35-8116-4d79-b926-e0feb767173d",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794518108293
+      }
+    ],
+    "12.3 Create `Section.svelte` and `Everything.svelte`": [
+      {
+        "executionId": "1240cb35-8116-4d79-b926-e0feb767173d",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794517944086
+      },
+      {
+        "executionId": "1240cb35-8116-4d79-b926-e0feb767173d",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794518108910
+      }
+    ],
+    "12.4 Finish `Panel.svelte`: content and Harbor Days look": [
+      {
+        "executionId": "1240cb35-8116-4d79-b926-e0feb767173d",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794518111990
+      },
+      {
+        "executionId": "1240cb35-8116-4d79-b926-e0feb767173d",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794518292641
+      }
+    ],
+    "12.5 Add the `[island]` route, deep links, and shallow navigation": [
+      {
+        "executionId": "1240cb35-8116-4d79-b926-e0feb767173d",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794518295798
+      },
+      {
+        "executionId": "1240cb35-8116-4d79-b926-e0feb767173d",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794519056468
+      }
+    ],
+    "12.6 Complete `/boring`, the not-found page, the failure fallback, and the skip link": [
+      {
+        "executionId": "1240cb35-8116-4d79-b926-e0feb767173d",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794519059744
+      },
+      {
+        "executionId": "1240cb35-8116-4d79-b926-e0feb767173d",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794519363229
+      }
+    ],
+    "12.7 Create `Meta.svelte` and use it on every route": [
+      {
+        "executionId": "1240cb35-8116-4d79-b926-e0feb767173d",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794519366360
+      },
+      {
+        "executionId": "1240cb35-8116-4d79-b926-e0feb767173d",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794519549956
+      }
+    ],
+    "12.10 Mobile-only Approach_Toast, more ways to take off, and tunable panel layout": [
+      {
+        "executionId": "bb58489c-49ea-45b7-9a49-d33583813042",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794587122454
+      },
+      {
+        "executionId": "bb58489c-49ea-45b7-9a49-d33583813042",
+        "chatSessionId": "sess_7b23f493-f905-4f49-92ae-9267b467525f",
+        "timestamp": 1794587548741
+      }
+    ],
+    "13.1 Complete `src/lib/world/sky.ts`": [
+      {
+        "executionId": "123c2a53-4661-48bc-9b91-7fe1f08d1c50",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796059894372
+      },
+      {
+        "executionId": "c1da8356-996b-49cb-a540-561faaed07d7",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796060021390
+      },
+      {
+        "executionId": "c1da8356-996b-49cb-a540-561faaed07d7",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796060158158
+      }
+    ],
+    "13.2 Extend `src/lib/world/sky.test.ts`": [
+      {
+        "executionId": "123c2a53-4661-48bc-9b91-7fe1f08d1c50",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796059895366
+      },
+      {
+        "executionId": "c1da8356-996b-49cb-a540-561faaed07d7",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796060161732
+      },
+      {
+        "executionId": "c1da8356-996b-49cb-a540-561faaed07d7",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796060446390
+      }
+    ],
+    "13.6 Add lighting to `scene.ts` (D7)": [
+      {
+        "executionId": "123c2a53-4661-48bc-9b91-7fe1f08d1c50",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796059896397
+      },
+      {
+        "executionId": "c1da8356-996b-49cb-a540-561faaed07d7",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796060162117
+      },
+      {
+        "executionId": "c1da8356-996b-49cb-a540-561faaed07d7",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796060446505
+      }
+    ],
+    "13.7 Add the sky clock to `tuning.ts`": [
+      {
+        "executionId": "123c2a53-4661-48bc-9b91-7fe1f08d1c50",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796059897395
+      },
+      {
+        "executionId": "c1da8356-996b-49cb-a540-561faaed07d7",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796060449037
+      },
+      {
+        "executionId": "c1da8356-996b-49cb-a540-561faaed07d7",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796060516012
+      }
+    ],
+    "13.8 Checkpoint: light follows the clock": [
+      {
+        "executionId": "123c2a53-4661-48bc-9b91-7fe1f08d1c50",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796059897919
+      },
+      {
+        "executionId": "ff5d65ee-14b6-462c-80ac-84dcb6aaaba7",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796066959087
+      }
+    ],
+    "12.9 Checkpoint: all content reachable with and without flying": [
+      {
+        "executionId": "123c2a53-4661-48bc-9b91-7fe1f08d1c50",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796059898688
+      },
+      {
+        "executionId": "c1da8356-996b-49cb-a540-561faaed07d7",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796060018940
+      }
+    ],
+    "12. Content, panel, routes, deep links, `/boring`, SEO": [
+      {
+        "executionId": "c1da8356-996b-49cb-a540-561faaed07d7",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796060019036
+      }
+    ],
+    "13.9 Mirror the sun glow and plane shadow by `sunSide`": [
+      {
+        "executionId": "fcdd57e8-d98f-426e-8caf-122e7e8be217",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796061593099
+      },
+      {
+        "executionId": "fcdd57e8-d98f-426e-8caf-122e7e8be217",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796061690805
+      }
+    ],
+    "13. Time of day": [
+      {
+        "executionId": "ff5d65ee-14b6-462c-80ac-84dcb6aaaba7",
+        "chatSessionId": "sess_3b028e0f-7ce6-40b8-bbe1-8e63652c3c8e",
+        "timestamp": 1796066959163
+      }
+    ],
+    "14.1 Implement `src/lib/world/decor.ts`": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588849439
+      },
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588855423
+      },
+      {
+        "executionId": "0517931c-b6ad-40de-9e51-b32f6fec4783",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796589167531
+      }
+    ],
+    "14.2 Write unit tests in `src/lib/world/decor.test.ts`": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588849528
+      },
+      {
+        "executionId": "0517931c-b6ad-40de-9e51-b32f6fec4783",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796589171538
+      },
+      {
+        "executionId": "0517931c-b6ad-40de-9e51-b32f6fec4783",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796589583974
+      }
+    ],
+    "14.5 Create `src/lib/render/ambient.ts` and wire it into `scene.ts`": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588849593
+      },
+      {
+        "executionId": "0517931c-b6ad-40de-9e51-b32f6fec4783",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796589171640
+      },
+      {
+        "executionId": "0517931c-b6ad-40de-9e51-b32f6fec4783",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796589584111
+      }
+    ],
+    "14.6 Checkpoint: gentle world": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588849654
+      },
+      {
+        "executionId": "6ad393e7-48fd-473e-a5f4-a984db0e4b0e",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796590357867
+      }
+    ],
+    "15.1 Implement `src/lib/world/residency.ts`": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588849709
+      },
+      {
+        "executionId": "2c312f00-7f64-4420-8c81-28fb1d408914",
+        "chatSessionId": "sess_c4fc1bc6-0729-449e-b256-3ac77ce3c585",
+        "timestamp": 1796674461712
+      }
+    ],
+    "15.2 Write unit tests in `src/lib/world/residency.test.ts`": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588849764
+      },
+      {
+        "executionId": "4179bbcc-ad64-425d-a379-f26876552515",
+        "chatSessionId": "sess_c4fc1bc6-0729-449e-b256-3ac77ce3c585",
+        "timestamp": 1796673867322
+      },
+      {
+        "executionId": "2c312f00-7f64-4420-8c81-28fb1d408914",
+        "chatSessionId": "sess_c4fc1bc6-0729-449e-b256-3ac77ce3c585",
+        "timestamp": 1796674461837
+      }
+    ],
+    "15.5 Animate islands in `islands.ts`": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588849818
+      },
+      {
+        "executionId": "c767ecae-aa5c-4319-8a97-98e1bf7ab0a7",
+        "chatSessionId": "sess_c4fc1bc6-0729-449e-b256-3ac77ce3c585",
+        "timestamp": 1796674503354
+      },
+      {
+        "executionId": "e7262ee8-7fd0-4404-92c9-d9b16c0fe155",
+        "chatSessionId": "sess_c4fc1bc6-0729-449e-b256-3ac77ce3c585",
+        "timestamp": 1796677220925
+      }
+    ],
+    "15.6 Checkpoint: Experience animates near the camera": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588849875
+      }
+    ],
+    "16.1 Generate and commit the Projects, Skills, GitHub, and LinkedIn sheets": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588849929
+      },
+      {
+        "executionId": "3ec8ce96-db6c-4df8-9725-18a5b7be954b",
+        "chatSessionId": "sess_85378578-0023-4f2d-92bc-6c047b3bcb3e",
+        "timestamp": 1796677348907
+      },
+      {
+        "executionId": "3ec8ce96-db6c-4df8-9725-18a5b7be954b",
+        "chatSessionId": "sess_85378578-0023-4f2d-92bc-6c047b3bcb3e",
+        "timestamp": 1796677550341
+      },
+      {
+        "executionId": "803a9b04-2f59-46c1-84f1-fbd13e822d20",
+        "chatSessionId": "sess_85378578-0023-4f2d-92bc-6c047b3bcb3e",
+        "timestamp": 1796677973067
+      },
+      {
+        "executionId": "803a9b04-2f59-46c1-84f1-fbd13e822d20",
+        "chatSessionId": "sess_85378578-0023-4f2d-92bc-6c047b3bcb3e",
+        "timestamp": 1796678100128
+      }
+    ],
+    "16.3 Checkpoint: every island is a living village": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588849982
+      }
+    ],
+    "17.2 Checkpoint: budgets hold": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588850039
+      },
+      {
+        "executionId": "1652c9f8-147e-4b01-bb72-b89c013a91d9",
+        "chatSessionId": "sess_39346ab8-f9ee-486e-99cc-c522fce18d9c",
+        "timestamp": 1796848175402
+      },
+      {
+        "executionId": "1652c9f8-147e-4b01-bb72-b89c013a91d9",
+        "chatSessionId": "sess_39346ab8-f9ee-486e-99cc-c522fce18d9c",
+        "timestamp": 1796848178320
+      }
+    ],
+    "18.1 Reduced-motion audit": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588850100
+      }
+    ],
+    "18.2 DOM accessibility pass": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588850152
+      }
+    ],
+    "18.4 Performance pass in `scene.ts`": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588850204
+      }
+    ],
+    "18.5 Launch configuration": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588850261
+      }
+    ],
+    "18.6 Final checkpoint: launch": [
+      {
+        "executionId": "a80c029a-d701-4bad-b300-7532b8d8200a",
+        "chatSessionId": "sess_6fd2bb78-d920-4bec-bbe9-51d73e1e021d",
+        "timestamp": 1796588850319
+      }
+    ],
+    "16.2 Write the design for static island bases with data-placed animated overlays (deferred, no implementation)": [
+      {
+        "executionId": "3ec8ce96-db6c-4df8-9725-18a5b7be954b",
+        "chatSessionId": "sess_85378578-0023-4f2d-92bc-6c047b3bcb3e",
+        "timestamp": 1796677349043
+      },
+      {
+        "executionId": "3ec8ce96-db6c-4df8-9725-18a5b7be954b",
+        "chatSessionId": "sess_85378578-0023-4f2d-92bc-6c047b3bcb3e",
+        "timestamp": 1796677550185
+      }
+    ],
+    "17.1 Write `e2e/perf.spec.ts`": [
+      {
+        "executionId": "e7f3e861-aaba-4d62-9ccd-e172b2dbe13d",
+        "chatSessionId": "sess_39346ab8-f9ee-486e-99cc-c522fce18d9c",
+        "timestamp": 1796845884459
+      },
+      {
+        "executionId": "1652c9f8-147e-4b01-bb72-b89c013a91d9",
+        "chatSessionId": "sess_39346ab8-f9ee-486e-99cc-c522fce18d9c",
+        "timestamp": 1796848172447
+      }
+    ],
+    "17. Memory and performance test": [
+      {
+        "executionId": "1652c9f8-147e-4b01-bb72-b89c013a91d9",
+        "chatSessionId": "sess_39346ab8-f9ee-486e-99cc-c522fce18d9c",
+        "timestamp": 1796848178417
+      }
+    ]
+  }
+}
