@@ -29,7 +29,7 @@ These tokens change with the color scheme (HUD only; the world never changes wit
 | `--chip` | `#ffffff` | `#39425a` |
 | `--seg-off` | `#c4dde3` | `#46506a` |
 
-Define the dark values under `@media (prefers-color-scheme: dark)` with `:root:not([data-theme="light"])`, and again under `:root[data-theme="dark"]`. No pure black or pure white in large areas.
+Define each token once on `:root` as `light-dark(<light>, <dark>)`, with `color-scheme: light dark` on `:root`. `:root[data-theme="light"]` and `:root[data-theme="dark"]` force the scheme by setting only `color-scheme`. No pure black or pure white in large areas.
 
 ## Typography
 

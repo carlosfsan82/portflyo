@@ -9,12 +9,14 @@
   --coral: #f28c60;
   --ink: #434a5f;
 
-  /* Scheme tokens, light values (Req 22.2). HUD only; the world never changes with the scheme. */
-  --card: #dff6f5;
-  --card-ink: #2f3547;
-  --card-muted: #5b6478;
-  --chip: #ffffff;
-  --seg-off: #c4dde3;
+  /* Scheme tokens as light-dark(light, dark) (Req 22.2, 22.3). They follow `color-scheme`, which
+     also themes native UI such as scrollbars. HUD only; the world never changes with the scheme. */
+  color-scheme: light dark;
+  --card: light-dark(#dff6f5, #2c3448);
+  --card-ink: light-dark(#2f3547, #eef4f3);
+  --card-muted: light-dark(#5b6478, #b3bdcc);
+  --chip: light-dark(#ffffff, #39425a);
+  --seg-off: light-dark(#c4dde3, #46506a);
 
   /* The one focus ring (Req 17.7). Change these tokens only. */
   --focus-ring-color: var(--ink);
@@ -22,22 +24,13 @@
   --focus-ring-offset: 2px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --card: #2c3448;
-    --card-ink: #eef4f3;
-    --card-muted: #b3bdcc;
-    --chip: #39425a;
-    --seg-off: #46506a;
-  }
+/* A forced theme overrides the system preference. */
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --card: #2c3448;
-  --card-ink: #eef4f3;
-  --card-muted: #b3bdcc;
-  --chip: #39425a;
-  --seg-off: #46506a;
+  color-scheme: dark;
 }
 
 body {

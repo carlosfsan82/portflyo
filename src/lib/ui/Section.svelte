@@ -1,7 +1,7 @@
 <!--
   One content island's section, rendered from src/lib/content/ only (Req 13.9).
   Used by the Info_Panel, the island routes, and Everything. The caller owns the
-  h2 (the island name); Section starts at h3.
+  island name heading (h1 in the panel, h2 in Everything); Section starts at h3.
 -->
 <script lang="ts">
   import { sections } from "../content";
@@ -134,7 +134,7 @@
 
 <style>
   .section {
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.6;
   }
 

@@ -51,9 +51,9 @@ export const T = {
   PANEL_MAX_W_PX: 860,
   PANEL_SIDE_GAP_PX: 40,
   PANEL_BOTTOM_PX: 28,
-  PANEL_MAX_H_VH: 62, // vh
+  PANEL_MAX_H_VH: 62, // svh
   PANEL_MOBILE_SIDE_GAP_PX: 24,
-  PANEL_MOBILE_MAX_H_VH: 70, // vh
+  PANEL_MOBILE_MAX_H_VH: 70, // svh
   PANEL_MOBILE_BOTTOM_PX: 4, // keeps the frame's ink edge on screen
 
   // Rendering and decor

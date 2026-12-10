@@ -28,7 +28,7 @@ export const BOAT_TRIM_COLOR = PALETTE.ink; // masts and yards
 export const BOAT_CABIN_COLOR = PALETTE.foam;
 export const BIRD_COLOR = 0x3b4560;
 export const BOAT_SAIL_COLORS = [0xffffff, 0xe87a5d, 0xffd25c] as const;
-export const APPROACH_HIGHLIGHT = { width: 2, color: PALETTE.sand } as const; // Landing_Ellipse stroke
+export const APPROACH_HIGHLIGHT = { width: 1, color: PALETTE.shoal } as const; // Landing_Ellipse stroke
 export const DEBUG_COLORS = {
   bounds: PALETTE.foam,
   approach: PALETTE.sand,

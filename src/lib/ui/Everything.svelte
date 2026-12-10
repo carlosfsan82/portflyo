@@ -3,11 +3,13 @@
   failure fallback (Req 15.4). Everything comes from src/lib/content/.
 -->
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import { profile } from "../content/profile";
   import { islands, type ContentIslandId } from "../world/world";
   import Section from "./Section.svelte";
 
-  let { note }: { note?: string } = $props();
+  // `children`: optional content above the header, e.g. the /boring link back to the game.
+  let { note, children }: { note?: string; children?: Snippet } = $props();
 
   // Content islands in World_Data order, so a new island needs no change here (Req 1.5).
   type ContentIsland = Extract<(typeof islands)[number], { id: ContentIslandId }>;
@@ -16,6 +18,7 @@
 
 <main class="everything">
   {#if note}<p class="note">{note}</p>{/if}
+  {@render children?.()}
 
   <header>
     <h1>{profile.name}</h1>
@@ -40,7 +43,7 @@
   {/each}
 
   <footer class="body">
-    <p>Plane art: Kenney – Pixel Shmup (CC0)</p>
+    <p>Plane art: Kenney - Pixel Shmup (CC0)</p>
   </footer>
 </main>
 
@@ -63,7 +66,7 @@
 
   .tagline {
     margin: 0 0 12px;
-    font-size: 18px;
+    font-size: 1.125rem;
   }
 
   .contact {

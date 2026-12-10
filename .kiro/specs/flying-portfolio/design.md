@@ -334,7 +334,7 @@ Only the palette is mirrored; scheme tokens exist only in CSS because the world 
 ### `app.css`
 
 - `:root`: the 8 palette tokens (Req 22.1), the 5 scheme tokens with light values (Req 22.2), `--focus-ring-color: var(--ink)`, `--focus-ring-width: 3px`, `--focus-ring-offset: 2px`, and layout values from constants as custom properties (edge offsets, slide timing). The Info_Panel size and position are inline properties on the dialog instead (D23).
-- Dark values twice: `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {…} }` and `:root[data-theme="dark"] {…}` (Req 22.3).
+- Dark values once, as `--token: light-dark(<light>, <dark>)` on `:root` with `color-scheme: light dark`; `:root[data-theme="light"|"dark"]` sets only `color-scheme` (Req 22.3).
 - `.px`: the stepped box-shadow from `visual-design.md` on `var(--card)`, `border-radius: 0`, no `backdrop-filter` (Req 22.6, 22.7). Buttons inside: `border: 0; box-shadow: 0 3px 0 var(--ink)` (Req 22.8).
 - One `:focus-visible` rule (D16).
 - Fonts: `+layout.svelte` imports `@fontsource/pixelify-sans/500.css`, `/700.css`, `@fontsource/lexend/400.css`, `/600.css` (pinned devDependencies, self-hosted, Req 22.10). Base families: Pixelify Sans with `'Courier New', monospace`; `.body` text Lexend with `system-ui, sans-serif`.

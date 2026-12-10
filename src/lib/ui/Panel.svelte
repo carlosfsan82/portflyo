@@ -108,7 +108,8 @@
   style:--touch="{MIN_TOUCH_PX}px"
 >
   <header>
-    <h2 id={titleId}>{island?.name}</h2>
+    <!-- h1: a modal's title is the first heading in scope, and deep-linked island pages have no other. -->
+    <h1 id={titleId}>{island?.name}</h1>
     <!-- The only close control (Req 12.7); showModal() focuses it (Req 12.4). -->
     <!-- svelte-ignore a11y_autofocus -->
     <button type="button" autofocus onclick={takeoff}>Take off</button>
@@ -134,7 +135,8 @@
     padding: 0;
     width: min(var(--PANEL_MAX_W_PX) * 1px, 100vw - var(--PANEL_SIDE_GAP_PX) * 1px);
     max-width: none;
-    --mh: calc(var(--PANEL_MAX_H_VH) * 1vh);
+    /* svh: the visible height with mobile browser toolbars shown, so the panel never sits higher than planned. */
+    --mh: calc(var(--PANEL_MAX_H_VH) * 1svh);
     max-height: var(--mh);
     /* Req 12.9: closing slides back down with an ease-out curve. */
     transform: translateY(var(--slide));
@@ -170,10 +172,10 @@
     color: var(--ink);
   }
 
-  h2 {
+  h1 {
     margin: 0;
     font-weight: 700;
-    font-size: 28px;
+    font-size: 1.75rem;
     line-height: 1.1;
   }
 
@@ -184,7 +186,7 @@
     padding: 0 14px;
     background: var(--foam);
     color: var(--ink);
-    font-size: 16px;
+    font-size: 1rem;
     cursor: pointer;
   }
 
@@ -192,6 +194,8 @@
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+    /* At the end of the scroll, don't chain into the page (mobile pull-to-refresh and bounce). */
+    overscroll-behavior: contain;
     padding: 12px 16px 16px;
   }
 
@@ -201,7 +205,7 @@
     padding: 0 16px;
     background: var(--sand);
     color: var(--ink);
-    font-size: 18px;
+    font-size: 1.125rem;
     box-shadow: 0 4px 0 var(--ink);
     cursor: pointer;
   }
@@ -211,7 +215,7 @@
     dialog {
       bottom: calc(var(--PANEL_MOBILE_BOTTOM_PX) * 1px + env(safe-area-inset-bottom));
       width: calc(100vw - var(--PANEL_MOBILE_SIDE_GAP_PX) * 1px);
-      --mh: calc(var(--PANEL_MOBILE_MAX_H_VH) * 1vh);
+      --mh: calc(var(--PANEL_MOBILE_MAX_H_VH) * 1svh);
     }
   }
 

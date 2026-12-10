@@ -17,11 +17,14 @@ const vars = (block: RegExp) => {
     [...body.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]),
   );
 };
-const light = vars(/:root\s*\{([^}]*)\}/);
-const darkMedia = vars(
-  /@media \(prefers-color-scheme: dark\)\s*\{\s*:root:not\(\[data-theme="light"\]\)\s*\{([^}]*)\}/,
-);
-const darkAttr = vars(/:root\[data-theme="dark"\]\s*\{([^}]*)\}/);
+const root = vars(/:root\s*\{([^}]*)\}/);
+// Resolve `light-dark(a, b)` tokens to one side; plain tokens are the same in both schemes.
+const pick = (side: 1 | 2) =>
+  Object.fromEntries(
+    Object.entries(root).map(([k, v]) => [k, v.match(/^light-dark\((.+),\s*(.+)\)$/)?.[side] ?? v]),
+  );
+const light = pick(1);
+const dark = pick(2);
 const DARK = {
   "--card": "#2c3448",
   "--card-ink": "#eef4f3",
@@ -50,14 +53,16 @@ test("every app.css palette token equals its theme.ts number (Req 22.4)", () => 
   }
 });
 
-test("both dark blocks define every scheme token with its dark value (Req 22.3)", () => {
-  expect(darkMedia).toEqual(DARK);
-  expect(darkAttr).toEqual(DARK);
+test("every scheme token has its dark value, and data-theme forces the scheme (Req 22.3)", () => {
+  for (const [k, v] of Object.entries(DARK)) expect(dark[k], k).toBe(v);
+  expect(css).toMatch(/:root\s*\{[^}]*color-scheme:\s*light dark;/);
+  expect(css).toMatch(/:root\[data-theme="light"\]\s*\{\s*color-scheme:\s*light;\s*\}/);
+  expect(css).toMatch(/:root\[data-theme="dark"\]\s*\{\s*color-scheme:\s*dark;\s*\}/);
 });
 
 describe.each([
   ["light", light],
-  ["dark", { ...light, ...darkMedia }],
+  ["dark", dark],
 ])("%s scheme contrast (Req 12.16, 17.8)", (_, s) => {
   const AA = 4.5;
   test.each([
