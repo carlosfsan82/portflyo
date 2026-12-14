@@ -16,7 +16,8 @@
   let { game, onclose }: { game: GameState; onclose: () => void } = $props();
 
   const titleId = $props.id();
-  const FOCUSABLE = "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])";
+  // `a[href]`, not `[href]`: the chip logos' SVG `<use href>` can't take focus.
+  const FOCUSABLE = "button, a[href], input, select, textarea, [tabindex]:not([tabindex='-1'])";
 
   const isContent = (id: string): id is ContentIslandId => Object.hasOwn(sections, id);
 
@@ -114,7 +115,9 @@
     <!-- svelte-ignore a11y_autofocus -->
     <button type="button" autofocus onclick={takeoff}>Take off</button>
   </header>
-  <div class="body">
+  <!-- A Tab stop, so keyboard users can scroll sections with no links (Skills, Experience). -->
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div class="body" tabindex="0">
     {#if island?.link}
       <!-- Req 7.10, 7.11: always shown, since a blocked new tab can't be detected. -->
       <button type="button" class="cta" onclick={visit}>

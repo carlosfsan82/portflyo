@@ -10,7 +10,7 @@ Stack and conventions follow `.kiro/steering/tech.md` and `.kiro/steering/produc
 
 1. **Ocean color.** The ocean is the `--deep` token (`#4d80ad`). Every island image's outer border is `--deep` or fully transparent, so no seam shows where art meets ocean (Req 2.9).
 2. **Fallback route.** The fallback page is `/boring`. The product steering file already uses `/boring`, so no steering change is needed.
-3. **No browser storage.** No `localStorage`, `sessionStorage`, or cookies. Nothing persists between reloads.
+3. **No browser storage.** No `localStorage`, `sessionStorage`, or cookies. Nothing persists between reloads. The one exception is SvelteKit's own router, which keeps `sveltekit:*` scroll and snapshot keys in `sessionStorage`. Those keys last only for the tab and hold nothing personal, and SvelteKit has no setting to turn them off.
 4. **Link islands.** Browsers block `window.open` calls that do not come from a user gesture, and landing is triggered by releasing input. On landing, the system tries to open the link in a new tab, and the panel always shows a labeled link button as the reliable fallback. External links use `rel="noopener noreferrer"`.
 5. **Asset paths.** Each island has a folder `static/islands/<id>/` holding its static frame-0 PNG, its animation sheet, and the sheet's PixiJS spritesheet JSON. The plane is `static/plane.png`, already recolored to the coral variant.
 6. **Loop time check (Req 6.9).** With the Req 1.2 centers, the center-to-center wrapped path spawn → Projects → GitHub → LinkedIn → Skills → Experience → spawn is about 5,993 world px (894 + 1,345 + 901 + 934 + 1,063 + 854). At 320 px/s that is about 18.7 s, inside the 15–20 s target.
@@ -612,7 +612,7 @@ All values below are named constants in code (`src/lib/world/constants.ts`, `Wor
 4. WHILE the game is running, THE Renderer SHALL write the minimap plane position to Svelte `$state` no more than `MINIMAP_HZ` times per second, and SHALL write no other Svelte `$state` on ticks where none of the values in criterion 3 or criterion 8 changed.
 5. WHEN any route is first loaded with an empty cache, THE Site SHALL transfer no more than `PERF_INITIAL_JS_KB_GZ` KB of gzipped JavaScript before the lazy PixiJS chunk is requested, and SHALL transfer no more than `PERF_TOTAL_TRANSFER_MB` MB in total (all resources, compressed) until the network is idle for 2 seconds.
 6. WHEN the Boring_Page or a prerendered island route is loaded with an empty cache on a 4G throttling profile (mobile emulation), THE Site SHALL reach Largest Contentful Paint within `PERF_LCP_S` s, measured as the median of 5 runs.
-7. THE Site SHALL not read or write `localStorage` or `sessionStorage`, and SHALL not set cookies, on any route.
+7. THE Site SHALL not read or write `localStorage`, SHALL not read or write `sessionStorage` except for the `sveltekit:*` keys managed by SvelteKit's router, and SHALL not set cookies, on any route.
 8. THE HUD SHALL update the Gauges' numbers and the Compass tape's target heading no more than `GAUGE_HZ` times per second (the browser eases the tape between updates, Requirement 24 criterion 7), and SHALL toggle a gauge segment's class only when that segment's lit state changes.
 9. WHILE the game is running, THE Renderer SHALL keep island-art texture memory, computed as the sum of width × height × 4 bytes over all resident Static_Frame and Island_Sheet textures, at or below `ISLAND_TEXTURE_BUDGET_MB`.
 10. THE Site SHALL include a Playwright performance test that flies the full loop of Requirement 6 criterion 9, records the peak island-art texture memory from criterion 9, fails if the peak exceeds `ISLAND_TEXTURE_BUDGET_MB`, and asserts the first-visit transfer limits of criterion 5 on `/`.
@@ -669,7 +669,7 @@ All values below are named constants in code (`src/lib/world/constants.ts`, `Wor
 5. IF any of `voidzero-dev/setup-vp`, `vp check`, `vp test`, or `vp build` exits with a non-zero status, THEN THE CI workflow SHALL skip all later steps, including deploy, mark the run as failed, and leave the currently live production and preview deploys unchanged.
 6. IF the `cloudflare/wrangler-action` deploy step fails, THEN THE CI workflow SHALL mark the run as failed and the previously deployed version SHALL remain live.
 7. THE CI workflow SHALL read Cloudflare credentials only from CI repository secrets, and no Cloudflare credential SHALL be committed to the repository.
-8. THE Site SHALL use Cloudflare Web Analytics in cookieless mode, so that a visit sets zero cookies and writes nothing to `localStorage` or `sessionStorage`.
+8. THE Site SHALL use Cloudflare Web Analytics in cookieless mode, so that a visit sets zero cookies and the analytics script writes nothing to `localStorage` or `sessionStorage`.
 9. THE Site SHALL show no cookie banner or consent prompt.
 10. IF the Cloudflare Web Analytics script fails to load or is blocked, THEN THE Site SHALL render and behave the same as when the script loads, with no visible error.
 

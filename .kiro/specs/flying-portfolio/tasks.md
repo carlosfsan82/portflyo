@@ -467,7 +467,7 @@ Eighteen milestones in the order set by requirements.md. Each milestone ends wit
     - `vp check`, `vp test`, `vp build` pass; `?hour=18.3` shows golden hour; `?hour=7` puts the glow top-right with the shadow left of the plane, and `?hour=18.3` puts the glow top-left with the shadow right of it.
     - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 14. Ambient life
+- [x] 14. Ambient life
   - [x] 14.1 Implement `src/lib/world/decor.ts`
     - `rng(seed)` (mulberry32); `freeLanes()` from World_Data Approach_Ellipses (every `TILE` row and column that misses all of them; throw if none)
     - `placeDecor(seed = DECOR_SEED)`: `CLOUD_COUNT` clouds of `CLOUD_BLOCK_PX` blocks in `CLOUD_PERIOD` space (width `CLOUD_WIDTH_PX`, drift `CLOUD_DRIFT_PX_S`); `BOAT_COUNT` boats (lane, start, signed speed in `BOAT_SPEED_PX_S`, sail index); `SPARKLE_COUNT` sparkles with phases; `nextFlock(cam)` (delay `BIRD_INTERVAL_S`, size `BIRD_FLOCK_SIZE`, spawn `BIRD_SPAWN_DIST_PX` from the camera); candidates inside any Approach_Ellipse rejected, next drawn from the same RNG
@@ -489,7 +489,7 @@ Eighteen milestones in the order set by requirements.md. Each milestone ends wit
     - `vp check`, `vp test`, `vp build` pass; cloud shadows fall on the same side as the plane shadow at `?hour=7` and `?hour=18.3`.
     - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 15. Animated islands with viewport gating and sheet residency
+- [x] 15. Animated islands with viewport gating and sheet residency
   - [x] 15.1 Implement `src/lib/world/residency.ts`
     - Pure `residency(cam, view, islands, resident, now)` per the design algorithm: in range = nearest copy's box meets the camera-centered rectangle of half-extent `SHEET_LOAD_RANGE · view`; refresh `lastIn`; load nearest first; evict the least recently in-range out-of-range resident before each load; at most `MAX_RESIDENT_SHEETS` (loading counts)
     - _Requirements: 26.7, 26.8, 26.11_
@@ -511,7 +511,7 @@ Eighteen milestones in the order set by requirements.md. Each milestone ends wit
     - `vp check`, `vp test`, `vp build` pass.
     - Ensure all tests pass, ask the user if questions arise.
 
-- [~] 16. Village art for the four remaining islands
+- [x] 16. Village art for the four remaining islands
   - [x] 16.1 Generate and commit the Projects, Skills, GitHub, and LinkedIn sheets
     - Run the generator on each ringed `frame0.png` from 7.1, kept as `utils/islands/<id>-island.png` so it is not deployed; tune `--dock`, `--lighthouse`, and `--path-row` by hand for the wide islands (generalize the square-canvas assumption in the script if needed); commit `frame0.png`, `sheet.png`, `sheet.json` per island (Projects and Skills 2 × 8, GitHub and LinkedIn 4 × 4)
     - Lighthouses: Projects and Skills with `--beam`; GitHub, LinkedIn, and Experience with `--no-lighthouse` (Experience is the repacked strip from 6.2)
@@ -533,26 +533,26 @@ Eighteen milestones in the order set by requirements.md. Each milestone ends wit
     - `vp check`, `vp test`, `vp build` pass; if 17.1 exists, it passes.
     - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 18. Accessibility pass and launch
-  - [ ] 18.1 Reduced-motion audit
+- [~] 18. Accessibility pass and launch
+  - [x] 18.1 Reduced-motion audit
     - Check and fix every item in Req 17.1 across `scene.ts`, `islands.ts`, `ambient.ts`, and lighting; camera offset instant; banner fade only; panel fade only; loader static
     - _Requirements: 4.15, 9.7, 12.10, 15.7, 17.1, 17.4_
-  - [ ] 18.2 DOM accessibility pass
+  - [x] 18.2 DOM accessibility pass
     - Every Req 17.5 control reachable with Tab/Shift+Tab and activatable with Enter/Space; no focus trap while the panel is closed; no component sets its own focus style
     - Landscape phone and safe areas: Minimap, "Boring view", and "Take off" fully visible with 44 px targets
     - Contrast in both schemes, with `?hour` at 0, 6, 12, 18.3, and 20.5 confirming lighting never touches DOM; live region announces approach and landing once
     - _Requirements: 10.4, 10.5, 10.6, 12.11, 17.5, 17.6, 17.7, 17.8, 17.9, 17.10_
-  - [ ]* 18.3 Write e2e tests for accessibility and privacy
-    - Tab order reaches every Req 17.5 control; Tab stays inside the open panel; no `localStorage`, `sessionStorage`, or cookies after a session; no debug overlay without `?debug`
+  - [x] 18.3 Write e2e tests for accessibility and privacy
+    - Tab order reaches every Req 17.5 control; Tab stays inside the open panel; no `localStorage`, `sessionStorage` (apart from SvelteKit's `sveltekit:*` keys), or cookies after a session; no debug overlay without `?debug`
     - _Requirements: 12.11, 17.5, 17.6, 18.7, 19.6, 21.8_
-  - [ ] 18.4 Performance pass in `scene.ts`
+  - [x] 18.4 Performance pass in `scene.ts`
     - No allocations or display-object creation in the frame body after build; `$state` writes only per Req 18.3, 18.4, 18.8; one `Assets.load` for the plane and frame0s; Pixi only through the dynamic import; Tweakpane absent from the build
     - _Requirements: 2.6, 5.6, 18.2, 18.3, 18.4, 18.5, 18.8, 19.4_
-  - [ ] 18.5 Launch configuration
+  - [x] 18.5 Launch configuration
     - Cloudflare Web Analytics beacon in `src/app.html` with `defer`, cookieless, nothing depends on it; no consent banner
     - README: adding an island (`world.ts`, `static/islands/<id>/`, content file), the generator commands, CI secrets (only if 1.3 is done), plane credit
     - _Requirements: 1.5, 2.8, 21.8, 21.9, 21.10_
-  - [ ] 18.6 Final checkpoint: launch
+  - [~] 18.6 Final checkpoint: launch
     - `vp check`, `vp test`, `vp build` pass; deploy with `pnpm wrangler deploy` (or CI on `main` if 1.3 is done).
     - Ensure all tests pass, ask the user if questions arise.
 

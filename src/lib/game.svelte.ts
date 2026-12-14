@@ -51,6 +51,8 @@ export class GameState {
   /** The loop calls this once per phase change; a repeat call changes nothing (Req 10.9). */
   setPhase(phase: Phase, island: string | null): void {
     if (phase === this.phase && island === this.island) return;
+    // Veering off clears the text, so approaching the same island again is announced (Req 10.7).
+    if (phase === "flying" && this.phase === "approaching") this.announce = "";
     this.phase = phase;
     this.island = island;
     const i = island ? islandById(island) : undefined;

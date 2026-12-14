@@ -20,6 +20,13 @@ test("setPhase announces approaching and landed once per transition (Req 10.7–
   g.setPhase("flying", null);
   expect(g.announce).toBe("Landed on Experience");
   expect(g.island).toBeNull();
+
+  // Veering off and coming back to the same island announces again.
+  g.setPhase("approaching", "xp");
+  g.setPhase("flying", null);
+  expect(g.announce).toBe("");
+  g.setPhase("approaching", "xp");
+  expect(g.announce).toBe("Approaching Experience");
 });
 
 test("setPhase navigates once on landed and takingOff (Req 7.9, 7.10, 7.13)", () => {

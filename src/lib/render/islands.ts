@@ -46,12 +46,14 @@ export function place9(
 ): void {
   const reachX = view.w / 2 + T.VIEW_MARGIN + halfW;
   const reachY = view.h / 2 + T.VIEW_MARGIN + halfH;
-  sprites.forEach((s, k) => {
+  // A plain loop: this runs for every pool on every frame, so no callback closure.
+  for (let k = 0; k < sprites.length; k++) {
+    const s = sprites[k];
     const x = dx + ((k % 3) - 1) * size.w;
     const y = dy + (Math.floor(k / 3) - 1) * size.h;
     s.visible = Math.abs(x) < reachX && Math.abs(y) < reachY;
     if (s.visible) s.position.set(x, y);
-  });
+  }
 }
 
 const bytes = (s: TextureSource): number => s.pixelWidth * s.pixelHeight * 4;
@@ -88,6 +90,8 @@ export function buildIslands(tex: Record<string, Texture>): {
   const entry = (id: string): Entry => copies.find((c) => c.i.id === id)!;
   const ring = pool9(layer, () => new Graphics()); // added last, so drawn above the islands
   let ringFor: IslandEntry | undefined;
+  let ringRx = 0; // ringFor's Landing_Ellipse radii
+  let ringRy = 0;
 
   // Loaded and loading sheets, as `residency` expects (D13).
   let resident: Resident[] = [];
@@ -135,20 +139,23 @@ export function buildIslands(tex: Record<string, Texture>): {
         place9(pool, dx, shortestDelta(cam.y, i.y, WORLD.h), i.w / 2, i.h / 2, view);
         for (const s of pool) s.gotoAndStop(s.visible ? idx % s.totalFrames : 0);
       }
-      const a = islands.find((i) => i.id === approaching);
-      if (!a) {
+      // Looked up and redrawn only when the island changes, so steady frames allocate nothing;
+      // a live LANDING_INSET edit shows on the next approach.
+      if (approaching !== (ringFor?.id ?? null)) {
+        ringFor = islands.find((i) => i.id === approaching);
+        if (ringFor) {
+          [ringRx, ringRy] = ellipses(ringFor).landing;
+          for (const g of ring) {
+            g.clear().ellipse(0, 0, ringRx, ringRy).stroke(APPROACH_HIGHLIGHT);
+          }
+        }
+      }
+      if (!ringFor) {
         for (const g of ring) g.visible = false;
-        ringFor = undefined;
         return;
       }
-      const [rx, ry] = ellipses(a).landing;
-      // Redrawn only when the island changes; a live LANDING_INSET edit shows on the next approach.
-      if (a !== ringFor) {
-        ringFor = a;
-        for (const g of ring) g.clear().ellipse(0, 0, rx, ry).stroke(APPROACH_HIGHLIGHT);
-      }
-      const dx = shortestDelta(cam.x, a.x, WORLD.w);
-      place9(ring, dx, shortestDelta(cam.y, a.y, WORLD.h), rx, ry, view);
+      const dx = shortestDelta(cam.x, ringFor.x, WORLD.w);
+      place9(ring, dx, shortestDelta(cam.y, ringFor.y, WORLD.h), ringRx, ringRy, view);
     },
     syncSheets(cam, view, now) {
       const ok = islands.filter((i) => !failed.has(i.id));

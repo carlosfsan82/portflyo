@@ -66,6 +66,9 @@ const SKY_MS = SKY_UPDATE_S * 1000;
 const SKY_BAKE_DIV = 4; // D7: gradient textures are baked at ¼ viewport size
 
 const hex = ([r, g, b]: Readonly<RGB>): number => (r << 16) | (g << 8) | b;
+/** Channel `i` from `a` to `b` at `f`, rounded. Module level, so the sky lerp makes no closure. */
+const mix = (a: Readonly<RGB>, b: Readonly<RGB>, i: number, f: number): number =>
+  Math.round(a[i] + (b[i] - a[i]) * f);
 
 /**
  * D7: a radial gradient of `rgb` from alpha `a0` at radius `r0` to `a1` at `r1` around (cx, cy),
@@ -287,9 +290,9 @@ export async function start(
     side = a.side + (b.side - a.side) * f;
     // Req 23.5: the glow flips with the sampled side; `warm` is 0 at the switch hour.
     sun.scale.x = b.side * SKY_BAKE_DIV;
-    const c = (i: number): number =>
-      Math.round(a.multiply[i] + (b.multiply[i] - a.multiply[i]) * f);
-    world.tint = (c(0) << 16) | (c(1) << 8) | c(2);
+    const m0 = a.multiply;
+    const m1 = b.multiply;
+    world.tint = (mix(m0, m1, 0, f) << 16) | (mix(m0, m1, 1, f) << 8) | mix(m0, m1, 2, f);
     const w = a.warm + (b.warm - a.warm) * f;
     const v = a.vignette + (b.vignette - a.vignette) * f;
     warm.alpha = w * SKY_WARM_ALPHA_SCALE;
@@ -314,6 +317,7 @@ export async function start(
   let miniMs = MINI_MS; // and the first minimap position
   let turnRate = 0;
   let pilot: Island | null = null; // autopilot target
+  const tick = { type: "tick" as const, pos: plane, input: false }; // reused every step
 
   // D12: the open-panel camera offset in CSS px (negative is up).
   const panelOffset = (): number =>
@@ -332,6 +336,9 @@ export async function start(
   // Req 14.3: a deep link is landed from the first frame; GameState already says so.
   if (opts.startIsland) landOn(opts.startIsland);
 
+  // ponytail: render code allocates nothing per frame, but the pure world helpers it calls
+  // (stepsDue, keysToVector, resolveInput, stepLanding, cloudPeriod) return a few small objects
+  // per step, which die young. If the perf test (Req 18.1) shows GC pauses, give them out-params.
   const step = (): void => {
     prev.x = plane.x;
     prev.y = plane.y;
@@ -355,7 +362,8 @@ export async function start(
     const input = down ? ZERO : auto.input;
     const nonZero = input.x !== 0 || input.y !== 0;
     if (nonZero && !game.moved) game.moved = true; // Req 9.5
-    land = stepLanding(land, { type: "tick", pos: plane, input: nonZero });
+    tick.input = nonZero;
+    land = stepLanding(land, tick);
     if (takeoff) {
       const from = land.phase;
       land = stepLanding(land, { type: "takeoff" });

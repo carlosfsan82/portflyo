@@ -189,6 +189,24 @@ export function buildAmbient(): {
   let lastT = 0;
   let nextFlockAt = 0;
 
+  // Built once, not per frame, so `update` creates no closures.
+  const near = (
+    cam: Vec,
+    view: View,
+    x: number,
+    y: number,
+    pool: readonly Container[],
+    half: number,
+  ): void =>
+    place9(
+      pool,
+      shortestDelta(cam.x, x, WORLD.w),
+      shortestDelta(cam.y, y, WORLD.h),
+      half,
+      half,
+      view,
+    );
+
   return {
     water,
     shadows,
@@ -196,18 +214,9 @@ export function buildAmbient(): {
     update(cam, view, t, reducedMotion, side) {
       if (!reducedMotion) at += t - lastT;
       lastT = t;
-      const near = (x: number, y: number, pool: readonly Container[], half: number): void =>
-        place9(
-          pool,
-          shortestDelta(cam.x, x, WORLD.w),
-          shortestDelta(cam.y, y, WORLD.h),
-          half,
-          half,
-          view,
-        );
 
       for (const { s, pool } of sparkles) {
-        near(s.x, s.y, pool, SPARKLE_PX / 2);
+        near(cam, view, s.x, s.y, pool, SPARKLE_PX / 2);
         const a = SPARKLE_ALPHA * (0.5 + 0.5 * Math.sin(at * SPARKLE_RATE + s.phase));
         for (const p of pool) if (p.visible) p.alpha = a;
       }
@@ -216,7 +225,14 @@ export function buildAmbient(): {
       for (const { b, pool } of boats) {
         const along = b.start + b.speed * at;
         const horizontal = b.lane.axis === "x";
-        near(horizontal ? along : b.lane.at, horizontal ? b.lane.at : along, pool, BOAT_HALF_PX);
+        near(
+          cam,
+          view,
+          horizontal ? along : b.lane.at,
+          horizontal ? b.lane.at : along,
+          pool,
+          BOAT_HALF_PX,
+        );
       }
 
       // Design "Seams and tiling": wrap(cloud + drift · t − cam · CLOUD_PARALLAX, CLOUD_PERIOD).
@@ -248,10 +264,11 @@ export function buildAmbient(): {
         const age = at - s.born;
         if (s.flock && age >= BIRD_LIFETIME_S) s.flock = null; // back to the pool (Req 16.19)
         const f = s.flock;
-        s.birds.forEach((pool, i) => {
+        for (let i = 0; i < s.birds.length; i++) {
+          const pool = s.birds[i];
           if (!f || i >= f.size) {
             for (const g of pool) g.visible = false;
-            return;
+            continue;
           }
           // A V: the leader, then pairs one gap further back and out on each side.
           const fx = Math.sin(f.heading); // forward; right is (−fy, fx)
@@ -261,10 +278,10 @@ export function buildAmbient(): {
           const out = (i % 2 ? row : -row) * BIRD_GAP_PX;
           const x = f.pos.x + fx * back - fy * out;
           const y = f.pos.y + fy * back + fx * out;
-          near(x, y, pool, BIRD_HALF_PX);
+          near(cam, view, x, y, pool, BIRD_HALF_PX);
           const flap = Math.floor(at * BIRD_FLAP_HZ + i / 2) % 2 ? -1 : 1;
           for (const g of pool) g.scale.y = flap;
-        });
+        }
       }
     },
     // The display objects go with the app; the shared contexts and textures are not owned by any of them.
