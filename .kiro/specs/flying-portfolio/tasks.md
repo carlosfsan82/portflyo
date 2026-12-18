@@ -533,7 +533,7 @@ Eighteen milestones in the order set by requirements.md. Each milestone ends wit
     - `vp check`, `vp test`, `vp build` pass; if 17.1 exists, it passes.
     - Ensure all tests pass, ask the user if questions arise.
 
-- [~] 18. Accessibility pass and launch
+- [x] 18. Accessibility pass and launch
   - [x] 18.1 Reduced-motion audit
     - Check and fix every item in Req 17.1 across `scene.ts`, `islands.ts`, `ambient.ts`, and lighting; camera offset instant; banner fade only; panel fade only; loader static
     - _Requirements: 4.15, 9.7, 12.10, 15.7, 17.1, 17.4_
@@ -552,7 +552,7 @@ Eighteen milestones in the order set by requirements.md. Each milestone ends wit
     - Cloudflare Web Analytics beacon in `src/app.html` with `defer`, cookieless, nothing depends on it; no consent banner
     - README: adding an island (`world.ts`, `static/islands/<id>/`, content file), the generator commands, CI secrets (only if 1.3 is done), plane credit
     - _Requirements: 1.5, 2.8, 21.8, 21.9, 21.10_
-  - [~] 18.6 Final checkpoint: launch
+  - [x] 18.6 Final checkpoint: launch
     - `vp check`, `vp test`, `vp build` pass; deploy with `pnpm wrangler deploy` (or CI on `main` if 1.3 is done).
     - Ensure all tests pass, ask the user if questions arise.
 

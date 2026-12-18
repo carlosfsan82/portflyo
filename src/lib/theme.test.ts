@@ -17,7 +17,10 @@ const vars = (block: RegExp) => {
     [...body.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]),
   );
 };
-const root = vars(/:root\s*\{([^}]*)\}/);
+// `fallback`: the first :root block, light values only. `scheme`: its light-dark() overrides.
+const fallback = vars(/:root\s*\{([^}]*)\}/);
+const scheme = vars(/@supports[^{]*\{\s*:root\s*\{([^}]*)\}/);
+const root = { ...fallback, ...scheme };
 // Resolve `light-dark(a, b)` tokens to one side; plain tokens are the same in both schemes.
 const pick = (side: 1 | 2) =>
   Object.fromEntries(
@@ -83,10 +86,23 @@ describe.each([
   });
 });
 
-// Dark-scheme ring contrast is an accepted exception (Decision 17), so only light is asserted.
-test("light focus ring --ink against --card ≥ 3:1 (Req 17.11)", () => {
+test("browsers without light-dark() get exactly the light values (fallback block)", () => {
+  for (const [k, v] of Object.entries(scheme)) expect(fallback[k], k).toBe(light[k]);
+  expect(Object.keys(scheme).length).toBeGreaterThan(0);
+});
+
+// `--name` → its color in that scheme.
+const color = (s: Record<string, string>, token: string) =>
+  s[s[token].match(/^var\((--[\w-]+)\)$/)?.[1] ?? token];
+
+test("focus ring ≥ 3:1 on every surface it sits on (Req 17.11)", () => {
   expect(light["--focus-ring-color"]).toBe("var(--ink)");
-  expect(ratio(light["--ink"], light["--card"])).toBeGreaterThanOrEqual(3);
+  expect(dark["--focus-ring-color"]).toBe("var(--foam)");
+  expect(ratio(color(light, "--focus-ring-color"), light["--card"])).toBeGreaterThanOrEqual(3);
+  expect(ratio(color(dark, "--focus-ring-color"), dark["--card"])).toBeGreaterThanOrEqual(3);
+  // The panel header sets --ink on --grass; the Minimap sets --foam on --deep water.
+  expect(ratio(light["--ink"], light["--grass"])).toBeGreaterThanOrEqual(3);
+  expect(ratio(light["--foam"], light["--deep"])).toBeGreaterThanOrEqual(3);
 });
 
 test.each(sources)(

@@ -9,19 +9,34 @@
   --coral: #f28c60;
   --ink: #434a5f;
 
-  /* Scheme tokens as light-dark(light, dark) (Req 22.2, 22.3). They follow `color-scheme`, which
-     also themes native UI such as scrollbars. HUD only; the world never changes with the scheme. */
+  /* Scheme tokens (Req 22.2, 22.3). These light values are the fallback for browsers without
+     light-dark() (before Safari 17.5, Chrome 123, Firefox 120); the @supports block below
+     replaces them. HUD only; the world never changes with the scheme. */
   color-scheme: light dark;
-  --card: light-dark(#dff6f5, #2c3448);
-  --card-ink: light-dark(#2f3547, #eef4f3);
-  --card-muted: light-dark(#5b6478, #b3bdcc);
-  --chip: light-dark(#ffffff, #39425a);
-  --seg-off: light-dark(#c4dde3, #46506a);
+  --card: #dff6f5;
+  --card-ink: #2f3547;
+  --card-muted: #5b6478;
+  --chip: #ffffff;
+  --seg-off: #c4dde3;
 
-  /* The one focus ring (Req 17.7). Change these tokens only. */
+  /* The one focus ring (Req 17.7). Change these tokens only. A surface whose background the
+     ring can't stand out on sets --focus-ring-color (and --focus-ring-offset) for its subtree. */
   --focus-ring-color: var(--ink);
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;
+}
+
+/* Scheme tokens as light-dark(light, dark). They follow `color-scheme`, which also themes
+   native UI such as scrollbars. Keep the light sides equal to the fallback above. */
+@supports (color: light-dark(red, red)) {
+  :root {
+    --card: light-dark(#dff6f5, #2c3448);
+    --card-ink: light-dark(#2f3547, #eef4f3);
+    --card-muted: light-dark(#5b6478, #b3bdcc);
+    --chip: light-dark(#ffffff, #39425a);
+    --seg-off: light-dark(#c4dde3, #46506a);
+    --focus-ring-color: light-dark(var(--ink), var(--foam));
+  }
 }
 
 /* A forced theme overrides the system preference. */
@@ -55,6 +70,16 @@ button {
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: var(--focus-ring-offset);
+}
+
+/* Visually hidden, still read by screen readers. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* The Pixel_Frame, the one definition every HUD surface uses (Req 22.6, 22.7). */

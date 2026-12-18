@@ -1,7 +1,8 @@
 <!--
   One content island's section, rendered from src/lib/content/ only (Req 13.9).
   Used by the Info_Panel, the island routes, and Everything. The caller owns the
-  island name heading (h1 in the panel, h2 in Everything); Section starts at h3.
+  island name heading (h2 in both); Section starts at h3.
+  `full`: Experience also lists education and certifications (Everything only; the panel hides them).
 -->
 <script lang="ts">
   import { sections } from "../content";
@@ -9,7 +10,7 @@
   import type { YearMonth } from "../content/experience";
   import type { ContentIslandId } from "../world/world";
 
-  let { id }: { id: ContentIslandId } = $props();
+  let { id, full = false }: { id: ContentIslandId; full?: boolean } = $props();
 
   const month = (d: YearMonth): string =>
     new Date(Date.UTC(d.year, d.month - 1)).toLocaleDateString("en-US", {
@@ -43,8 +44,8 @@
           <article>
             <h3>{p.title}</h3>
             <p class="meta">{p.role}</p>
-            <!-- The panel is at most 560 px wide; sizes makes enhanced-img emit smaller widths. -->
-            <enhanced:img src={p.image.src} alt={p.image.alt} sizes="min(560px, 100vw)" />
+            <!-- The panel is at most PANEL_MAX_W_PX (860) wide; sizes makes enhanced-img emit smaller widths. -->
+            <enhanced:img src={p.image.src} alt={p.image.alt} sizes="min(860px, 100vw)" />
             <p>{p.summary}</p>
             <ul class="chips" aria-label="Tech">
               {#each p.tech as t (t)}{@render chip(t)}{/each}
@@ -102,33 +103,35 @@
         {/each}
       </ul>
     </section>
-    <!-- <section>
-      <h3>Education</h3>
-      <ul class="entries">
-        {#each sections.xp.education as e (e.school)}
-          <li>
-            <article>
-              <h4>{e.school}</h4>
-              <p>
-                {e.degree}, {e.field}{#if e.concentration}, concentration in {e.concentration}{/if}
-              </p>
-              <p class="meta">
-                {e.location} ·
-                {#if e.expected}Expected {e.expected}{:else}{e.start} – {e.end}{/if}
-                {#if e.gpa}· GPA {e.gpa}{/if}
-                {#if e.honors}· {e.honors}{/if}
-              </p>
-            </article>
-          </li>
-        {/each}
-      </ul>
-    </section>
-    <section>
-      <h3>Certifications</h3>
-      <ul>
-        {#each sections.xp.certifications as c (c.name)}<li>{c.name}</li>{/each}
-      </ul>
-    </section> -->
+    {#if full}
+      <section>
+        <h3>Education</h3>
+        <ul class="entries">
+          {#each sections.xp.education as e (e.school)}
+            <li>
+              <article>
+                <h4>{e.school}</h4>
+                <p>
+                  {e.degree}, {e.field}{#if e.concentration}, concentration in {e.concentration}{/if}
+                </p>
+                <p class="meta">
+                  {e.location} ·
+                  {#if e.expected}Expected {e.expected}{:else}{e.start} – {e.end}{/if}
+                  {#if e.gpa}· GPA {e.gpa}{/if}
+                  {#if e.honors}· {e.honors}{/if}
+                </p>
+              </article>
+            </li>
+          {/each}
+        </ul>
+      </section>
+      <section>
+        <h3>Certifications</h3>
+        <ul>
+          {#each sections.xp.certifications as c (c.name)}<li>{c.name}</li>{/each}
+        </ul>
+      </section>
+    {/if}
   {/if}
 </div>
 

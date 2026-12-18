@@ -38,7 +38,7 @@
   {#each content as island (island.id)}
     <section aria-labelledby="section-{island.id}">
       <h2 id="section-{island.id}">{island.name}</h2>
-      <Section id={island.id} />
+      <Section id={island.id} full />
     </section>
   {/each}
 

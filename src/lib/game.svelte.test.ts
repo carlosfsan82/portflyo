@@ -44,3 +44,17 @@ test("setPhase navigates once on landed and takingOff (Req 7.9, 7.10, 7.13)", ()
 
   expect(calls).toEqual(["go /projects", "go /", "open https://github.com/carlosfsan82"]);
 });
+
+test("landedOnce is set by the first landing or a deep link, and only by those", () => {
+  const g = new GameState();
+  g.setPhase("approaching", "xp");
+  g.setPhase("landing", "xp");
+  expect(g.landedOnce).toBe(false);
+  g.setPhase("landed", "xp");
+  expect(g.landedOnce).toBe(true);
+  g.setPhase("takingOff", "xp");
+  g.setPhase("flying", null);
+  expect(g.landedOnce).toBe(true);
+
+  expect(new GameState("projects").landedOnce).toBe(true);
+});

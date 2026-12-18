@@ -221,7 +221,7 @@ All values below are named constants in code (`src/lib/world/constants.ts`, `Wor
 | `MINIMAP_TARGET_PX` | 24 CSS px | |
 | `MINIMAP_HZ` | 15 | |
 | `MINIMAP_MIN_HZ` | 5 | |
-| `PANEL_MAX_W_PX` | 560 CSS px | ✓ |
+| `PANEL_MAX_W_PX` | 860 CSS px | ✓ |
 | `PANEL_SIDE_GAP_PX` | 40 CSS px | ✓ |
 | `PANEL_BOTTOM_PX` | 28 CSS px | ✓ |
 | `PANEL_MAX_H_VH` | 62 | ✓ |

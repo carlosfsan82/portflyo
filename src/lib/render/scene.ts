@@ -192,7 +192,7 @@ export async function start(
   });
   host.appendChild(app.canvas);
 
-  // Draw order: the tinted world (ocean, sparkles, boats, islands, approach highlight, cloud
+  // Draw order: the tinted world (ocean, sparkles, boats, islands, cloud
   // shadows, plane shadow, plane, propeller, clouds, birds), then the lighting overlays (warm,
   // sun, vignette), then debug on top (D7, Req 23.7).
   const ocean = new TilingSprite({
@@ -424,8 +424,7 @@ export async function start(
     view.h = app.screen.height / zoom;
     // The clock is interpolated like the camera, so drift stays smooth above SIM_HZ.
     const t = clock.t + alpha * DT;
-    const approaching = land.phase === "approaching" ? land.island : null;
-    isles.update(cam, view, approaching, t, opts.reducedMotion);
+    isles.update(cam, view, t, opts.reducedMotion);
     ambient.update(cam, view, t, opts.reducedMotion, side);
 
     // The plane sits at the camera, so its layer offset is 0 plus visual-only effects.

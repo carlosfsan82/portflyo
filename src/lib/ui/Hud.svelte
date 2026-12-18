@@ -1,6 +1,10 @@
 <script lang="ts">
   import type { GameState } from "../game.svelte";
-  import { EDGE_OFFSET_MOBILE_PX, EDGE_OFFSET_PX } from "../world/constants";
+  import {
+    EDGE_OFFSET_MOBILE_PX,
+    EDGE_OFFSET_PX,
+    TOAST_DESKTOP_DELAY_MS,
+  } from "../world/constants";
   import { islandById } from "../world/world";
   import ApproachToast from "./ApproachToast.svelte";
   import Compass from "./Compass.svelte";
@@ -14,6 +18,15 @@
   let approaching = $derived(
     game.phase === "approaching" && game.island ? islandById(game.island)?.name : undefined,
   );
+
+  // A minute after the first move with no landing, the desktop gets the toast too, until the
+  // first landing. A landing inside the minute means it never shows there.
+  let late = $state(false);
+  $effect(() => {
+    if (!game.moved) return;
+    const id = setTimeout(() => (late = true), TOAST_DESKTOP_DELAY_MS);
+    return () => clearTimeout(id);
+  });
 </script>
 
 <!-- DOM layer above the canvas (Req 10.1). Nothing sits bottom-right: that corner is Joystick_Zone (Req 10.13). -->
@@ -25,7 +38,7 @@
     <div class="center">
       <Compass heading={game.inst.heading} landed={game.phase === "landed"} />
       {#if approaching}
-        <ApproachToast name={approaching} />
+        <ApproachToast name={approaching} desktop={late && !game.landedOnce} />
       {/if}
     </div>
   </div>
@@ -46,15 +59,6 @@
   /* Only controls take pointer input; the world gets the rest. */
   .hud :global(:is(a, button)) {
     pointer-events: auto;
-  }
-
-  .sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 
   /* Desktop_Layout: Gauges top-left, Compass top-center; the toast hides itself (Req 10.2, 10.4). */

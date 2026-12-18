@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
   import { goto } from "$app/navigation";
+  import { profile } from "../content/profile";
   import { GameState } from "../game.svelte";
   import { LOADER_MAX_PX } from "../world/constants";
   import { takeoffHeading } from "../world/input";
@@ -22,7 +23,7 @@
   const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"]);
   const NOTE = "The plane is resting today, so here's everything in one place.";
 
-  let root = $state<HTMLDivElement>();
+  let root = $state<HTMLElement>();
   let host = $state<HTMLDivElement>();
   // Req 8.1: coarse pointers fly by Joystick, everything else by keyboard. Set in onMount.
   let coarse = $state(false);
@@ -121,9 +122,13 @@
 {#if game.failed}
   <Everything note={NOTE} />
 {:else}
-  <div class="world" tabindex="-1" bind:this={root}>
+  <!-- The page's one landmark and heading, prerendered, so screen readers and crawlers learn
+       whose site this is; the canvas itself is decorative. -->
+  <main class="world" tabindex="-1" bind:this={root}>
+    <h1 class="sr">{profile.name}</h1>
+    <p class="sr">{profile.tagline}. Use the minimap to fly to an island.</p>
     <div class="host" aria-hidden="true" bind:this={host}></div>
-  </div>
+  </main>
   <!-- Before Hud so the Minimap stacks above the zone (D18); not in the DOM on fine pointers (Req 8.9). -->
   {#if coarse}
     <Joystick {game} />

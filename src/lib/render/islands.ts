@@ -1,24 +1,18 @@
 // Islands: 9 pooled copies per island at their nearest-copy offsets (design "Seams and tiling"),
-// the approach highlight on the Landing_Ellipse (Req 7.3), the frame animation (Req 25.3–25.5),
-// and Island_Sheet residency (Req 26.6–26.10, D13).
+// the frame animation (Req 25.3–25.5), and Island_Sheet residency (Req 26.6–26.10, D13).
 
 import {
   AnimatedSprite,
   Assets,
   Container,
-  Graphics,
   type Spritesheet,
   type Texture,
   type TextureSource,
 } from "pixi.js";
-import { APPROACH_HIGHLIGHT } from "../theme";
 import { ISLAND_FPS, ISLAND_FRAMES, T } from "../world/constants";
-import { ellipses } from "../world/landing";
 import { shortestDelta } from "../world/math";
 import { residency, type Resident } from "../world/residency";
 import { assetUrl, islands, WORLD, type Vec } from "../world/world";
-
-type IslandEntry = (typeof islands)[number];
 
 /** Viewport size in world px. */
 export type View = { w: number; h: number };
@@ -60,12 +54,12 @@ const bytes = (s: TextureSource): number => s.pixelWidth * s.pixelHeight * 4;
 
 /**
  * The island layer. `tex` holds the loaded Static_Frames by `assetUrl(i, "frame0.png")`.
- * `update` runs every frame; `syncSheets` on the minimap tick (D13). `approaching` is the id of
- * the island to highlight, or null for none. Call `destroy` after the app is destroyed.
+ * `update` runs every frame; `syncSheets` on the minimap tick (D13). Call `destroy` after the
+ * app is destroyed.
  */
 export function buildIslands(tex: Record<string, Texture>): {
   layer: Container;
-  update(cam: Vec, view: View, approaching: string | null, t: number, reducedMotion: boolean): void;
+  update(cam: Vec, view: View, t: number, reducedMotion: boolean): void;
   syncSheets(cam: Vec, view: View, now: number): void;
   /** Island-art texture memory: resident Static_Frames and Island_Sheets (Req 18.9). */
   textureBytes: () => number;
@@ -88,10 +82,6 @@ export function buildIslands(tex: Record<string, Texture>): {
   });
   type Entry = (typeof copies)[number];
   const entry = (id: string): Entry => copies.find((c) => c.i.id === id)!;
-  const ring = pool9(layer, () => new Graphics()); // added last, so drawn above the islands
-  let ringFor: IslandEntry | undefined;
-  let ringRx = 0; // ringFor's Landing_Ellipse radii
-  let ringRy = 0;
 
   // Loaded and loading sheets, as `residency` expects (D13).
   let resident: Resident[] = [];
@@ -130,7 +120,7 @@ export function buildIslands(tex: Record<string, Texture>): {
 
   return {
     layer,
-    update(cam, view, approaching, t, reducedMotion) {
+    update(cam, view, t, reducedMotion) {
       // Req 25.3–25.5: one frame for every copy; frame 0 off screen and under Reduced_Motion.
       // Without a sheet, `totalFrames` is 1, so every copy shows the Static_Frame (Req 26.9).
       const idx = reducedMotion ? 0 : Math.floor(t * ISLAND_FPS) % ISLAND_FRAMES;
@@ -139,23 +129,6 @@ export function buildIslands(tex: Record<string, Texture>): {
         place9(pool, dx, shortestDelta(cam.y, i.y, WORLD.h), i.w / 2, i.h / 2, view);
         for (const s of pool) s.gotoAndStop(s.visible ? idx % s.totalFrames : 0);
       }
-      // Looked up and redrawn only when the island changes, so steady frames allocate nothing;
-      // a live LANDING_INSET edit shows on the next approach.
-      if (approaching !== (ringFor?.id ?? null)) {
-        ringFor = islands.find((i) => i.id === approaching);
-        if (ringFor) {
-          [ringRx, ringRy] = ellipses(ringFor).landing;
-          for (const g of ring) {
-            g.clear().ellipse(0, 0, ringRx, ringRy).stroke(APPROACH_HIGHLIGHT);
-          }
-        }
-      }
-      if (!ringFor) {
-        for (const g of ring) g.visible = false;
-        return;
-      }
-      const dx = shortestDelta(cam.x, ringFor.x, WORLD.w);
-      place9(ring, dx, shortestDelta(cam.y, ringFor.y, WORLD.h), ringRx, ringRy, view);
     },
     syncSheets(cam, view, now) {
       const ok = islands.filter((i) => !failed.has(i.id));

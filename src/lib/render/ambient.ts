@@ -111,7 +111,7 @@ const boatPose = ({ lane, speed }: Boat): { rotation: number; scale: Vec } => ({
 
 /**
  * The ambient layers and their per-frame update. Add `water` below the islands, `shadows`
- * between the approach highlight and the plane shadow, and `sky` above the propeller.
+ * between the islands and the plane shadow, and `sky` above the propeller.
  */
 export function buildAmbient(): {
   water: Container;

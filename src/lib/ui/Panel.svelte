@@ -38,14 +38,13 @@
     game.cmd.takeoff = true;
   }
 
-  // D8: with noopener the result is always null, so a blocked popup can't be detected.
-  function visit(): void {
-    if (island?.link) window.open(island.link, "_blank", "noopener,noreferrer");
-  }
-
   function onkeydown(e: KeyboardEvent): void {
-    // Req 12.13: a held Enter from before the panel opened must not take off.
-    if (e.repeat) return e.preventDefault();
+    // Req 12.13: a held Enter or Space from before the panel opened must not press a control.
+    // Other held keys, such as Page Down, keep scrolling the body.
+    const press = e.key === "Enter" || e.key === " ";
+    if (e.repeat && press && (e.target as Element).matches("button, a[href]")) {
+      return e.preventDefault();
+    }
     if (e.key !== "Tab") return;
     // Req 12.11: wrap Tab and Shift+Tab so focus never leaves for browser chrome.
     const items = (e.currentTarget as HTMLElement).querySelectorAll<HTMLElement>(FOCUSABLE);
@@ -109,8 +108,8 @@
   style:--touch="{MIN_TOUCH_PX}px"
 >
   <header>
-    <!-- h1: a modal's title is the first heading in scope, and deep-linked island pages have no other. -->
-    <h1 id={titleId}>{island?.name}</h1>
+    <!-- h2 under the page's h1 (the name, in Game), as in Everything; Section starts at h3. -->
+    <h2 id={titleId}>{island?.name}</h2>
     <!-- The only close control (Req 12.7); showModal() focuses it (Req 12.4). -->
     <!-- svelte-ignore a11y_autofocus -->
     <button type="button" autofocus onclick={takeoff}>Take off</button>
@@ -119,10 +118,11 @@
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div class="body" tabindex="0">
     {#if island?.link}
-      <!-- Req 7.10, 7.11: always shown, since a blocked new tab can't be detected. -->
-      <button type="button" class="cta" onclick={visit}>
-        Visit {island.name} ↗
-      </button>
+      <!-- Req 7.10, 7.11: always shown, since a blocked new tab can't be detected. A real link,
+           so the URL can be seen, copied, and middle-clicked. -->
+      <a class="cta" href={island.link} target="_blank" rel="noopener noreferrer">
+        Visit {island.name}&nbsp;<span aria-hidden="true">↗</span>
+      </a>
     {:else if island && isContent(island.id)}
       <Section id={island.id} />
     {/if}
@@ -173,9 +173,11 @@
     padding: 8px 12px;
     background: var(--grass);
     color: var(--ink);
+    /* The scheme ring (--foam in dark) is too faint on --grass. */
+    --focus-ring-color: var(--ink);
   }
 
-  h1 {
+  h2 {
     margin: 0;
     font-weight: 700;
     font-size: 1.75rem;
@@ -204,13 +206,17 @@
 
   /* Req 12.15: --sand call to action with a 4 px ink shadow. */
   .cta {
+    display: inline-flex;
+    align-items: center;
     min-height: var(--touch);
     padding: 0 16px;
     background: var(--sand);
     color: var(--ink);
+    font-family: "Pixelify Sans", "Courier New", monospace;
+    font-weight: 500;
     font-size: 1.125rem;
+    text-decoration: none;
     box-shadow: 0 4px 0 var(--ink);
-    cursor: pointer;
   }
 
   /* Mobile_Layout (LAYOUT_BREAKPOINT_PX): a bottom sheet (Req 12.1). */

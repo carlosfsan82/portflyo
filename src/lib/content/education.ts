@@ -15,14 +15,6 @@ export type Education = {
 
 export const education: Education[] = [
   {
-    school: "Regis University",
-    location: "Denver, CO",
-    degree: "Master of Science",
-    field: "Software Engineering",
-    gpa: "4.0",
-    expected: 2026,
-  },
-  {
     school: "Pfeiffer University",
     location: "Misenheimer, NC",
     degree: "Bachelor of Science",
@@ -35,4 +27,4 @@ export const education: Education[] = [
 ];
 
 export const description =
-  "Education: Master of Science in Software Engineering at Regis University and Bachelor of Science in Computer Information Systems at Pfeiffer University.";
+  "Education: Bachelor of Science in Computer Information Systems at Pfeiffer University.";

@@ -22,6 +22,8 @@ export class GameState {
   inst = $state.raw<Inst>({ kt: 0, ft: 1200, heading: 0, spdLit: 0, altLit: 10 });
   /** Set once on the first non-zero Input_Vector; the Welcome_Banner fades (Req 9.5). */
   moved = $state(false);
+  /** Set on the first landing, or at once on a deep link; ends the desktop Approach_Toast. */
+  landedOnce = $state(false);
   loading = $state(true);
   failed = $state(false);
   /** `?debug` only, written about once per second. */
@@ -45,6 +47,7 @@ export class GameState {
     if (startIsland) {
       this.phase = "landed";
       this.island = startIsland;
+      this.landedOnce = true;
     }
   }
 
@@ -59,6 +62,7 @@ export class GameState {
     if (phase === "approaching" && i) this.announce = `Approaching ${i.name}`;
     if (phase === "landed" && i) {
       this.announce = `Landed on ${i.name}`;
+      this.landedOnce = true;
       if (i.route) this.nav?.go(i.route); // Req 7.9
       else if (i.link) this.nav?.open(i.link); // Req 7.10: the one automatic attempt (D8)
     }

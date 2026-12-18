@@ -150,6 +150,10 @@ export const PANEL_FADE_MS = 200;
 export const BANNER_ABOVE_PLANE_PX = 60;
 export const BANNER_RISE_PX = 16; // CSS px
 
+// Approach_Toast: the Desktop_Layout shows it too once this long has passed since the first
+// move with no landing, until the first landing.
+export const TOAST_DESKTOP_DELAY_MS = 60_000;
+
 // Island animation and texture memory
 export const ISLAND_FRAMES = 16;
 export const ISLAND_FPS = 6;

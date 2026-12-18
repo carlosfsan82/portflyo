@@ -113,6 +113,9 @@
     width: var(--mw);
     height: var(--mh);
     overflow: hidden;
+    /* The ring sits on --deep water here, and inside each button so the clip can't cut it. */
+    --focus-ring-color: var(--foam);
+    --focus-ring-offset: calc(-1 * var(--focus-ring-width));
   }
 
   svg {

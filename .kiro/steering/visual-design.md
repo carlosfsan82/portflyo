@@ -57,7 +57,7 @@ Make it a `PixelFrame.svelte` wrapper or a utility class. Buttons inside frames 
 All measurements are CSS px at desktop sizes; mobile rules apply at 740 px wide and below. Offsets from screen edges are 24 px on desktop and 14 px on mobile, plus safe-area insets.
 
 **Info panel**
-- Bottom-center. Width is the smaller of 560 and the viewport width minus 40. Maximum height 62vh. Sits 28 px from the bottom.
+- Bottom-center. Width is the smaller of 860 and the viewport width minus 40. Maximum height 62vh. Sits 28 px from the bottom.
 - Opens with `transform: translateY(calc(100% + 60px))` changing to `none` over `.4s cubic-bezier(.3,1.25,.5,1)`.
 - Header bar on `--grass` with `--ink` text: the title in Pixelify Sans 700 at 28 px, and a Take off button on `--foam` with a 3 px ink bottom shadow.
 - Body in Lexend at 15 px with 1.6 line height. Sections are separated by 2 px dashed lines in ink at 30%.
@@ -104,7 +104,8 @@ All measurements are CSS px at desktop sizes; mobile rules apply at 740 px wide 
 - The touch zone is the whole bottom third of the viewport except the minimap and the open panel.
 
 **Focus**
-- One ring for every interactive element, drawn by a single `:focus-visible` rule from three tokens in `src/app.css`: `--focus-ring-color` (`var(--ink)`), `--focus-ring-width` (`3px`), `--focus-ring-offset` (`2px`). No component sets its own focus style. To change the ring, change the tokens only. The dark-scheme contrast of `--ink` is a known, accepted exception for now.
+- One ring for every interactive element, drawn by a single `:focus-visible` rule from three tokens in `src/app.css`: `--focus-ring-color` (`--ink` in light, `--foam` in dark), `--focus-ring-width` (`3px`), `--focus-ring-offset` (`2px`). No component writes its own focus style.
+- The ring must reach 3:1 against what it sits on. A surface where the default fails sets only the tokens for its subtree: the panel header sets `--ink` (on `--grass`); the minimap sets `--foam` (on `--deep`) and a negative offset so the map's clip doesn't cut the ring.
 
 ## World rendering
 
